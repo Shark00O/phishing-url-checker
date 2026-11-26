@@ -1,0 +1,12 @@
+SMS Spam Collection. The dataset creators are Tiago Agostinho de Almeida and
+José María Gómez Hidalgo. Source and dataset license:
+https://doi.org/10.24432/C5CC84
+https://creativecommons.org/licenses/by/4.0/
+The training script normalizes text, removes duplicates and conflicting labels,
+and adds fictional training examples. The package contains the fitted model.
+
+The source for the bundled phone indicators is Oros42/phone-blacklist, under
+the Unlicense. Only distinct international-format entries labeled spam or scam
+were converted to SQLite.
+https://github.com/Oros42/phone-blacklist/tree/02bb0dadb073edd4ed89ded111be704b78942a93
+https://unlicense.org/

@@ -1,0 +1,103 @@
+:root {
+  color-scheme: dark;
+  --bg: #1c1e1d;
+  --surface: #262927;
+  --edge: #404541;
+  --ink: #f0f2ec;
+  --muted: #b4bcb4;
+  --accent: #b3dbb9;
+  --risk: var(--accent);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+.page { width: min(1120px, 100%); margin: 0 auto; padding: 0 36px; }
+.page-head { padding: clamp(26px, 5.5vw, 70px) 0 28px; }
+.title-row, .section-head, .field-head, .actions, .feedback, .score-line, footer, footer nav { display: flex; align-items: center; gap: 12px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; letter-spacing: -.055em; font-weight: 650; }
+.version { color: var(--accent); font: 13px/1.3 "IBM Plex Mono", Consolas, monospace; align-self: end; margin-bottom: .32em; }
+.page-head p { margin-top: 13px; color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.checks { display: grid; min-width: 0; gap: 18px; }
+.panel { min-width: 0; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 12px; border-bottom: 1px solid var(--edge); }
+button, input, textarea, summary { font: inherit; }
+button { min-height: 42px; padding: 7px 16px; color: var(--ink); border: 1px solid #626963; border-radius: 4px; background: transparent; cursor: pointer; font-size: .92rem; font-weight: 550; }
+button:hover:enabled { background: #333935; border-color: #89938a; }
+button:disabled { cursor: default; opacity: .56; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tabs button { min-height: 54px; padding: 8px 2px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); font-size: .96rem; }
+.tabs [aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+form, .result, .history { padding: 22px 24px; }
+.section-head, .field-head { justify-content: space-between; flex-wrap: wrap; }
+label, h3 { display: block; font-size: .98rem; font-weight: 610; }
+h2 { font-size: 1.27rem; line-height: 1.25; letter-spacing: -.025em; font-weight: 630; }
+.minor { min-height: 40px; padding: 5px 9px; color: var(--accent); border-color: transparent; font-size: .88rem; }
+.field-head { margin-bottom: 7px; }
+input, textarea { display: block; width: 100%; border: 1px solid #606761; border-radius: 4px; background: #1c1e1d; color: var(--ink); padding: 11px 13px; font-size: 1rem; }
+input { min-height: 44px; margin: 7px 0 13px; }
+textarea { resize: vertical; min-height: 98px; line-height: 1.5; }
+#url { font-family: "IBM Plex Mono", Consolas, monospace; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+::placeholder { color: #a2aaa3; }
+.actions { margin-top: 16px; }
+.primary { background: var(--accent); border-color: var(--accent); color: #19291c; min-width: 123px; }
+.primary:hover:enabled { background: #c5e6ca; border-color: #c5e6ca; }
+.privacy { border-top: 1px solid var(--edge); padding: 12px 24px; color: var(--muted); font-size: .85rem; }
+details { margin-top: 13px; }
+summary { color: var(--muted); cursor: pointer; padding: 6px 0; }
+details[open] summary { margin-bottom: 8px; }
+.form-status:not(:empty), #result-status:not(:empty) { margin-top: 12px; }
+.form-status, #result-status { font-size: .92rem; }
+.muted, #history-empty { color: var(--muted); }
+#result-empty { margin-top: 12px; }
+.score-line { margin: 14px 0 10px; align-items: baseline; gap: 6px; }
+#score { font-size: 3.5rem; line-height: 1; letter-spacing: -.05em; font-weight: 620; font-variant-numeric: tabular-nums; }
+.out-of { color: var(--muted); }
+#band { margin-left: auto; color: var(--risk); }
+[data-band="Low"] { --risk: #b3dbb9; }
+[data-band="Medium"] { --risk: #e2bc77; }
+[data-band="High"] { --risk: #ffa39a; }
+progress { display: block; width: 100%; height: 7px; appearance: none; overflow: hidden; border: 0; border-radius: 3px; background: var(--edge); margin-bottom: 19px; }
+progress::-webkit-progress-bar { background: var(--edge); }
+progress::-webkit-progress-value { background: var(--risk); }
+progress::-moz-progress-bar { background: var(--risk); }
+#reasons { margin: 5px 0 16px; padding-left: 20px; }
+#reasons-title { margin-top: 16px; }
+#result-title { scroll-margin-top: 16px; }
+#result-title:focus { outline: none; }
+#reasons li { margin-top: 3px; overflow-wrap: anywhere; }
+.advice { border-left: 3px solid var(--risk); padding-left: 13px; }
+.advice p { margin-top: 3px; }
+.feedback { margin-top: 19px; flex-wrap: wrap; gap: 8px; }
+.feedback span { color: var(--muted); margin-right: 4px; }
+.history { padding-top: 15px; }
+.history .section-head { gap: 2px 8px; }
+#history-note { font-size: .87rem; padding-bottom: 14px; border-bottom: 1px solid var(--edge); }
+#history-empty { padding: 19px 0 4px; font-size: .95rem; }
+#history-list { margin: 0; padding: 0; list-style: none; }
+#history-list li { padding: 12px 0; border-bottom: 1px solid var(--edge); }
+#history-list li:last-child { border: 0; padding-bottom: 0; }
+.history-line { display: flex; justify-content: space-between; gap: 8px; font-size: .87rem; }
+.history-band { color: var(--risk); }
+.preview { overflow-wrap: anywhere; white-space: pre-wrap; margin: 2px 0; }
+time { color: var(--muted); font-size: .8rem; }
+footer { align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 28px 0; padding-top: 15px; border-top: 1px solid var(--edge); font-size: .85rem; color: var(--muted); }
+footer nav { flex-wrap: wrap; gap: 0 18px; }
+footer a { display: inline-block; color: var(--muted); padding: 8px 0; text-underline-offset: 3px; }
+footer a[href]:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .page { padding: 0 16px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .checks { gap: 14px; }
+  .page-head { padding: 24px 0 20px; }
+  form, .result, .history { padding: 16px; }
+  .privacy { padding: 11px 16px; }
+  .tabs { padding: 0 4px; grid-template-columns: .75fr .88fr 1.35fr 1.02fr; }
+  .tabs button { font-size: .88rem; }
+  button, .minor { min-height: 44px; }
+  footer { margin: 20px 0; gap: 2px 16px; }
+}

@@ -1,0 +1,11 @@
+{
+  "advice": {
+    "Low": "No strong signs found. This does not prove safe. If you were not expecting this link, open the official app or site yourself instead of clicking it.",
+    "Medium": "Be careful. Do not log in from this link. Go to the official site or app yourself and check there.",
+    "High": "Do not click, do not log in, do not share OTP, password, UPI PIN, PAN or Aadhaar number. Delete the message."
+  },
+  "feedback": {
+    "form": "[GOOGLE_FORM_URL]",
+    "issues": "[GITHUB_ISSUES_URL]"
+  }
+}

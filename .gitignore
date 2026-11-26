@@ -1,0 +1,15 @@
+venv/
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
+history.json
+feeds_cache.db*
+my_blocklist.db*
+urlhaus.txt
+build/
+dist/
+*.spec
+.pytest_cache/
+.ruff_cache/

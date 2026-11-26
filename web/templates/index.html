@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Phishing Checker v1.0</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="application/json" id="checker-settings">__CHECKER_SETTINGS__</script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <div class="title-row"><h1>Phishing Checker</h1><span class="version">v1.0</span></div>
+      <p>I check URLs, emails, SMS and chats for phishing signs.<br>
+        It checks text and lookup results without loading the destination page.<br>
+        Paste your text, select Check and read what to do next.</p>
+    </header>
+    <noscript>Turn on JavaScript to use the checker.</noscript>
+    <main>
+      <div class="checks">
+        <section class="panel" aria-label="Check an input">
+          <div class="tabs" role="tablist" aria-label="Input type">
+            <button type="button" role="tab" id="tab-url" aria-selected="true" aria-controls="form-url">URL</button>
+            <button type="button" role="tab" id="tab-email" aria-selected="false" aria-controls="form-email" tabindex="-1">Email</button>
+            <button type="button" role="tab" id="tab-phone" aria-selected="false" aria-controls="form-phone" tabindex="-1">Phone / SMS</button>
+            <button type="button" role="tab" id="tab-message" aria-selected="false" aria-controls="form-message" tabindex="-1">Message</button>
+          </div>
+          <form id="form-url" role="tabpanel" aria-labelledby="tab-url" data-kind="url" autocomplete="off" novalidate>
+            <div class="field-head"><label for="url">URL to check</label><button class="minor paste" type="button">Paste</button></div>
+            <textarea id="url" name="url" data-primary rows="3" spellcheck="false" autocapitalize="none" inputmode="url" placeholder="https://example.test/notes" required></textarea>
+            <div class="actions"><button class="primary" type="submit">Check URL</button><button type="reset">Clear</button></div>
+            <p class="form-status" role="status"></p>
+          </form>
+          <form id="form-email" role="tabpanel" aria-labelledby="tab-email" data-kind="email" autocomplete="off" novalidate hidden>
+            <label for="sender">Sender address (or paste headers below)</label>
+            <input id="sender" name="sender" type="email" spellcheck="false" autocapitalize="none" placeholder="desk@example.test">
+            <div class="field-head"><label for="body">Email body</label><button class="minor paste" type="button">Paste</button></div>
+            <textarea id="body" name="body" data-primary rows="4" placeholder="Paste the email text here"></textarea>
+            <details><summary>Optional email details</summary>
+              <label for="headers">Paste headers</label><textarea id="headers" name="headers" rows="3" spellcheck="false"></textarea>
+              <label for="subject">Subject</label><input id="subject" name="subject">
+              <label for="display-name">Display name</label><input id="display-name" name="display_name">
+              <label for="reply-to">Reply-to address</label><input id="reply-to" name="reply_to" type="email" spellcheck="false" autocapitalize="none">
+            </details>
+            <div class="actions"><button class="primary" type="submit">Check email</button><button type="reset">Clear</button></div>
+            <p class="form-status" role="status"></p>
+          </form>
+          <form id="form-phone" role="tabpanel" aria-labelledby="tab-phone" data-kind="phone" autocomplete="off" novalidate hidden>
+            <label for="number">Sender number or SMS ID</label>
+            <input id="number" name="number" placeholder="56767" spellcheck="false" required>
+            <div class="actions"><button class="minor" type="button" data-block="add">Add to blocklist</button><button class="minor" type="button" data-block="remove">Remove from my list</button></div>
+            <div class="field-head"><label for="sms">SMS text</label><button class="minor paste" type="button">Paste</button></div>
+            <textarea id="sms" name="message" data-primary rows="4" placeholder="Paste the SMS here"></textarea>
+            <div class="actions"><button class="primary" type="submit">Check SMS</button><button type="reset">Clear</button></div>
+            <p class="form-status" role="status"></p>
+          </form>
+          <form id="form-message" role="tabpanel" aria-labelledby="tab-message" data-kind="message" autocomplete="off" novalidate hidden>
+            <div class="field-head"><label for="message">Message to check</label><button class="minor paste" type="button">Paste</button></div>
+            <textarea id="message" name="text" data-primary rows="4" placeholder="Paste the chat or message here" required></textarea>
+            <div class="actions"><button class="primary" type="submit">Check message</button><button type="reset">Clear</button></div>
+            <p class="form-status" role="status"></p>
+          </form>
+          <p class="privacy">Your input goes to the checker for scoring. It can look up domains and contact known shorteners for redirect headers. Your private blocklist stays in this browser.</p>
+        </section>
+        <section class="panel result" aria-labelledby="result-title">
+          <div class="section-head"><h2 id="result-title" tabindex="-1">Result</h2><button id="copy" class="minor" type="button" hidden>Copy result</button></div>
+          <p id="result-empty" class="muted">Run a check to see the score and what to do next.</p>
+          <div id="result-data" hidden>
+            <div class="score-line"><span id="score"></span><span class="out-of">/ 100</span><strong id="band"></strong></div>
+            <progress id="meter" max="100" value="0" aria-label="Risk score"></progress>
+            <div class="advice"><h3>What to do next</h3><p id="advice"></p></div>
+            <h3 id="reasons-title">Why this score</h3><ul id="reasons"></ul>
+            <details id="lookup-details"><summary>Check details</summary><ul id="info"></ul></details>
+            <div class="feedback"><span>Was this correct?</span><button type="button" data-vote="yes">Yes</button><button type="button" data-vote="no">No</button></div>
+            <p id="result-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <aside class="panel history" aria-labelledby="history-title">
+        <div class="section-head"><h2 id="history-title">Recent checks</h2><button type="button" class="minor" id="clear-history">Clear history</button></div>
+        <p id="history-note" class="muted">Previews stay in this browser.</p>
+        <ol id="history-list"></ol>
+        <p id="history-empty">No saved checks yet.</p>
+      </aside>
+    </main>
+    <footer><span>Sufiyaan Shaikh</span><nav aria-label="Project and feedback">
+      <a href="https://github.com/Shark00O/phishing-url-checker" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+      <a id="form-feedback" data-url="[GOOGLE_FORM_URL]" role="link" aria-disabled="true">Google Form</a>
+      <a id="issue-feedback" data-url="[GITHUB_ISSUES_URL]" role="link" aria-disabled="true">GitHub Issues</a>
+    </nav></footer>
+  </div>
+</body>
+</html>

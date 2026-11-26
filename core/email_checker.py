@@ -1,0 +1,234 @@
+import re
+
+from .phishing_checker import (
+    BRAND_WORDS,
+    CONTACT_NUMBER,
+    CREDENTIALS,
+    MISSPELLINGS,
+    OFFICIAL_BYPASS,
+    add_text_combos,
+    analyze_links,
+    brand_plus_action,
+    get_band,
+    has_brand_action_link,
+    has_pressure,
+    has_short_link,
+    is_close_to_brand,
+    link_host,
+    requested_secrets,
+)
+
+# free email providers
+FREE_EMAILS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "rediffmail.com"]
+
+ATTACHMENT_ENDS = [".exe", ".scr", ".bat", ".js", ".zip"]
+QR_WORDS = ["scan the qr", "scan this qr", "qr code"]
+
+
+def main_domain(address):
+    # last two parts of a domain, so brand checks do not fire on subdomains
+    labels = address.rsplit("@", 1)[-1].lower().split(".")
+    if len(labels) < 2:
+        return address.lower()
+    return ".".join(labels[-2:])
+
+
+def has_lookalike_letters(text):
+    return any("\u0370" <= c <= "\u04ff" for c in text)
+
+
+def claims_company(text):
+    # the message names a bank, company or delivery firm the user may trust
+    lower = text.lower()
+    return any(word in lower for word in BRAND_WORDS) or "delivery" in lower
+
+
+def check_email(
+    sender,
+    display_name,
+    subject,
+    body,
+    reply_to=None,
+    *,
+    url_checker=None,
+    mismatch_details=None
+):
+    sender = sender.strip()
+    display_name = (display_name or "").strip()
+    subject = (subject or "").strip()
+    body = body or ""
+    reply_to = (reply_to or "").strip()
+
+    result = {
+        "sender": sender,
+        "score": 0,
+        "band": "Low",
+        "reasons": [],
+        "is_valid": True,
+    }
+
+    if not sender:
+        result["is_valid"] = False
+        result["reasons"] = ["No sender address entered."]
+        return result
+    if sender.count("@") != 1 or not sender.split("@")[1]:
+        result["is_valid"] = False
+        result["reasons"] = ["The sender address has no proper domain."]
+        return result
+
+    sender_domain = sender.split("@")[1].lower()
+    sender_main = main_domain(sender_domain)
+    combined = subject + " " + body
+
+    for fake in MISSPELLINGS:
+        if fake in sender_domain:
+            result["score"] += 30
+            result["reasons"].append("The sender address uses a misspelled brand name.")
+            break
+    else:
+        sender_label = sender_main.split(".")[0]
+        if is_close_to_brand(sender_label):
+            result["score"] += 30
+            result["reasons"].append(
+                "The sender address is a close typo of a real brand."
+            )
+
+    if brand_plus_action(sender_domain):
+        result["score"] += 25
+        result["reasons"].append(
+            "The sender domain uses a brand name with login, verify or secure words."
+        )
+
+    for word in BRAND_WORDS:
+        if word in display_name.lower() and word not in sender_main:
+            result["score"] += 30
+            result["reasons"].append(
+                "The display name shows a brand the sender address does not use."
+            )
+            break
+
+    if sender_main in FREE_EMAILS and claims_company(combined):
+        result["score"] += 25
+        result["reasons"].append(
+            "A free email address is used for a bank or company message."
+        )
+
+    if reply_to:
+        if reply_to.count("@") != 1 or not reply_to.split("@")[1]:
+            result["score"] += 20
+            result["reasons"].append("The reply-to address has no proper domain.")
+        elif main_domain(reply_to) != sender_main:
+            result["score"] += 20
+            result["reasons"].append(
+                "The reply-to address goes to a different domain than the sender."
+            )
+
+    links, link_results = analyze_links(body, url_checker)
+    mismatched = False
+    for link_shown, href in links:
+        if link_shown and re.match(r"(?:https?://|www\.)", link_shown, re.IGNORECASE):
+            shown_domain = main_domain(link_host(link_shown))
+            href_domain = main_domain(link_host(href))
+            if shown_domain and href_domain and shown_domain != href_domain:
+                mismatched = True
+                result["score"] += 30
+                result["reasons"].append(
+                    "The link text shows one site but it goes to another."
+                )
+                break
+
+    if mismatch_details:
+        if not mismatched:
+            result["score"] += 25
+            mismatched = True
+        if "The link text shows one site but it goes to another." in result["reasons"]:
+            result["reasons"].remove(
+                "The link text shows one site but it goes to another."
+            )
+        result["reasons"].append(
+            "link text does not match the real link: " + mismatch_details[0]
+        )
+
+    for link_result in link_results:
+        if link_result["score"] >= 30:
+            result["score"] += 20
+            result["reasons"].append("A link in this email looks risky.")
+            break
+
+    if has_brand_action_link(links):
+        result["score"] += 25
+        result["reasons"].append(
+            "A link uses a brand name with login, verify or secure words."
+        )
+
+    if has_pressure(combined):
+        result["score"] += 10
+        result["reasons"].append(
+            "It uses words that push you to log in or verify an account."
+        )
+
+    asked = requested_secrets(combined)
+    if asked & CREDENTIALS:
+        result["score"] += 30
+        result["reasons"].append(
+            "It asks for a password, OTP or PIN. Real banks never ask for these."
+        )
+
+    for end in ATTACHMENT_ENDS:
+        if end in body.lower():
+            result["score"] += 20
+            result["reasons"].append(
+                "The email mentions an attachment that can run a program."
+            )
+            break
+
+    for word in ["invoice", "refund", "prize", "won", "winner"]:
+        if word in subject.lower():
+            result["score"] += 15
+            result["reasons"].append(
+                "The subject pretends to be a reply, invoice, refund or prize."
+            )
+            break
+
+    # hidden check 13: look-alike letters in the names
+    if has_lookalike_letters(display_name + " " + sender):
+        result["score"] += 25
+        result["reasons"].append("The sender name uses look-alike letters.")
+
+    # hidden check 14: a body link goes somewhere other than the sender domain
+    for _shown, href in links:
+        target = link_host(href)
+        if target and main_domain(target) != sender_main and claims_company(combined):
+            result["score"] += 20
+            result["reasons"].append(
+                "A link in the email goes to a different place than the sender."
+            )
+            break
+
+    # hidden check 15: QR code ask
+    if any(word in combined.lower() for word in QR_WORDS):
+        result["score"] += 20
+        result["reasons"].append("It asks you to scan a QR code to log in or pay.")
+
+    # hidden check 16: attachment with a double extension
+    if re.search(r"\.\w{2,4}\.(exe|scr|bat|js)\b", body.lower()):
+        result["score"] += 20
+        result["reasons"].append("Attachment name hides a program file.")
+
+    # hidden check 17: told not to use the official number or app
+    if any(word in body.lower() for word in OFFICIAL_BYPASS):
+        result["score"] += 20
+        result["reasons"].append("It tells you not to use the official number or app.")
+
+    risky_link = (
+        mismatched
+        or has_short_link(links)
+        or any(r["score"] >= 30 for r in link_results)
+    )
+    add_text_combos(
+        result, combined, asked, risky_link, bool(links or CONTACT_NUMBER.search(body))
+    )
+
+    result["score"] = min(result["score"], 100)
+    result["band"] = get_band(result["score"])
+    return result
