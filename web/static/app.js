@@ -61,7 +61,7 @@ tabs.forEach((tab, index) => {
   });
 });
 
-const maxBody = 256 * 1024; // web/app.py enforces the same limit.
+const maxBody = 128 * 1024; // web/app.py enforces the same limit.
 const historyKey = "phishing-checker.v1.history";
 
 function blockKey(number) {

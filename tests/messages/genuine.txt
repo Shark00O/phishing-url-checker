@@ -1,0 +1,123 @@
+# Made-up examples in the style of genuine Indian messages, one per line: topic|sender|text
+bank|VM-HDFCBK-S|Rs.500.00 debited from HDFC Bank A/c XX1234 on 12-12-26 to VPA zomato@hdfcbank (UPI Ref No 123456789012). Not you? Call 18000000001/SMS BLOCK UPI to 7300000000
+bank|AX-SBIBNK-S|Dear UPI user A/C X1234 debited by 250.0 on date 12Dec26 trf to RAVI KUMAR Refno 634512345678. If not u? call 1800000009. -SBI
+bank|JD-ICICIT-S|ICICI Bank Acct XX123 debited for Rs 1500.00 on 12-Dec-26; SWIGGY credited. UPI:634512345678. Call 18000002 for dispute. SMS BLOCK 123 to 9200000000.
+otp|VM-HDFCBK-T|123456 is SECRET OTP for txn of INR 2,499.00 on HDFC Bank card XX9876 at FLIPKART. Valid till 10:15. Do not share OTP with anyone, bank never calls for OTP
+otp|JD-GOOGLE-S|G-123456 is your Google verification code.
+otp|VM-AADHAR-G|Your Aadhaar OTP is 123456 for eKYC. Valid for 10 mins. Do not share. - UIDAI
+utility|VK-HESCOM-S|Dear Consumer, HESCOM bill for RR No 123456 dated 05-12-26 is Rs 1240. Due date 20-12-26. Pay at https://www.hescom.karnataka.gov.in or any Karnataka One centre.
+utility|VK-HESCOM-S|Dear consumer, power supply will be interrupted on 14-12-26 from 10 AM to 4 PM in Vidyanagar, Hubballi due to maintenance work. Sorry for the inconvenience. For help call 1912 - HESCOM
+delivery|AD-AMAZON-S|Your Amazon package will be delivered today by 8 PM. Share OTP 123456 with the delivery agent. Track: https://amzn.in/d/abcd123
+delivery|VM-FLPKRT-S|Flipkart: Your order for boAt Airdopes is out for delivery. OTP 4821 to be shared with the delivery partner.
+delivery|JM-BLUDRT-S|Your Blue Dart shipment 12345678901 could not be delivered today as the premises were closed. We will try again tomorrow. Track at https://www.bluedart.com/tracking
+telecom|AE-AIRTEL-S|Your Airtel pack expires tomorrow. Recharge with Rs 349 now to avoid service disruption. https://www.airtel.in/recharge-online
+telecom|JK-JIOINF-S|Dear Jio user, 90% of your daily high speed data is used. Recharge with a data pack at https://www.jio.com
+college|9876543210|Dear students, scholarship form last date is 20 Dec. Apply on https://ssp.postmatric.karnataka.gov.in and submit hard copy to office.
+college|9876543210|VTU 3rd sem results are out. Check at https://results.vtu.ac.in with your USN.
+chat|9876543210|Mom I reached hostel. Phone battery low, will call at night.
+chat|9876543210|Hi all, this is my new number. Please save it. Old one will stop from Monday. - Ravi
+chat|9876543210|Bhai kal ke movie ka 250 rs bhej de, gpay kar dena
+job|9876543210|Hi Ravi, this is Anita from HR at Infosys. Your interview is scheduled on Monday 10 AM at our Hubballi campus. Please carry your ID card.
+warning|9876543210|Beware of digital arrest scams. Police, CBI or RBI never arrest anyone on a video call or ask for money. Report at 1930 or cybercrime.gov.in - Karnataka Police
+warning|AX-SBIBNK-S|SBI never asks for OTP, PIN or CVV on call, SMS or email. Do not click links or install apps sent by strangers. Report fraud on 1930.
+warning|9876543210|सावधान! बैंक कभी भी ओटीपी या पिन नहीं मांगता। किसी को अपना ओटीपी न बताएं।
+govt|VM-VAAHAN-G|Your vehicle KA25AB1234 has a challan of Rs 500 for signal jump. View and pay at https://echallan.parivahan.gov.in
+govt|VM-ITDCPC-G|Dear Taxpayer, ITR for AY 2026-27 has been processed. Refund if any will be credited to your bank account. Visit https://www.incometax.gov.in - CPC Bengaluru
+govt|VM-EPFOHO-G|EPFO: Your claim has been settled. Amount will be credited to your bank account ending 1234 by NEFT.
+utility|VM-BPCLTD-S|Dear customer, your Bharatgas refill booking 123456 is confirmed. Amount Rs 855. DAC 1234 to be given to the delivery person.
+promo|JD-DOMINO-P|Flat 50% OFF on pizzas today only! Order on the Domino's app. T&C apply
+insurance|VM-LICIND-S|Your LIC premium of Rs 5430 for policy 123456789 is due on 15-12-26. Pay online at https://licindia.in. Ignore if paid
+travel|AD-IRCTCI-S|PNR 4512345678, Train 17301, SBC-UBL, 20-12-26, S5 23, CNF. Boarding at 22:15. - IRCTC
+chat|9876543210|मैं घर पहुँच गया हूँ। खाना खा लिया। कल मिलते हैं।
+chat|9876543210|Kal exam hai yaar, notes bhej de please
+ad|9876543210|Room for rent in Vidyanagar, 2BHK, 12000 per month. Contact 9876543210
+ad|9876543210|Cafe in Hubli needs part-time staff, 10000 per month. Evening shift. Contact 9876543210
+bank|VM-HDFCBK-S|HDFC Bank Credit Card XX1234 statement: total due Rs 5,430, min due Rs 270, due date 20-12-26. Pay via https://hdfcbk.io/a/abc
+bank|VM-HDFCBK-P|Dear Customer, you have a pre-approved personal loan of up to Rs 3 lakh. Apply on the HDFC Bank app or https://www.hdfcbank.com. T&C
+bank|JD-ICICIT-S|Rs 85 debited from your FASTag KA25AB1234 at Hubli toll plaza. Balance Rs 415. - ICICI Bank
+school|9876543210|Dear parent, second term fee of Rs 12000 is due on 20 Dec. Pay at the school office or through the school app.
+health|VM-SDMHOS-S|Your appointment with Dr Patil is confirmed for 14 Dec 5 PM. City Hospital. Call 08360000000 to reschedule
+chat|9876543210|ನಾಳೆ ಬೆಳಿಗ್ಗೆ ೯ ಗಂಟೆಗೆ ತರಗತಿ ಇದೆ
+help|9876543210|Urgent: O negative blood needed at the city hospital for a patient. Please contact 9876543210
+chat|9876543210|Cricket match at 7 am on Sunday, nehru maidan. Bring 50 rs for ball
+refund|VM-SWIGGY-S|Your Swiggy refund of Rs 250 has been initiated and will reflect in 3-5 days.
+bank|AX-SBIBNK-S|Dear Customer, your SBI Debit Card ending 1234 has been blocked as per your request. To get a new card visit your branch or https://sbi.bank.in
+bank|AD-CANBNK-S|Acct XX345 is credited with INR 12,000.00 on 12-12-26 from ACME TECH. UPI Ref 634500012345. -Canara Bank
+bank|AX-AXISBK-S|Txn Rs.899 on your Axis Bank Card XX1111 at MYNTRA 12-12-26. Not you? SMS BLOCK 1111 to 919900000000 or call 18000000003
+otp|JD-PHONPE-S|Your OTP for PhonePe login is 84213. Never share it with anyone.
+otp|AD-IRCTCI-S|Use 123456 as your login code for IRCTC. Valid for 5 minutes.
+utility|VK-BESCOM-S|BESCOM: Power shutdown on 15/12 from 9 AM to 5 PM in Jayanagar 4th block for cable work.
+utility|VM-PAYTMB-S|Your electricity bill of Rs 780 is paid. Thank you for using Paytm. Order ID 1234567890
+delivery|JM-DLHVRY-S|Delhivery: your order from Nykaa is arriving today. Track: https://www.delhivery.com/track/package/12345
+delivery|VM-INPOST-G|India Post: Article EK123456789IN is out for delivery on 12/12/2026. Track at www.indiapost.gov.in
+telecom|VI-VICARE-S|Dear Vi customer, your plan expires on 15 Dec. Recharge on Vi app or www.myvi.in
+bank|BP-UNIONB-S|KYC update: please visit your home branch with Aadhaar and PAN before 31 Dec to complete periodic KYC. Ignore if done. - Union Bank
+bank|VM-HDFCBK-S|Reminder: Re-KYC is due for A/c XX1234. Update through HDFC NetBanking or visit branch. Bank does not send links for KYC.
+govt|VM-PSKMEA-G|Police verification for passport file HB1234567890 is done. Track status on https://www.passportindia.gov.in
+govt|VM-KSPOLC-G|Your FIR 123/2026 is registered at Vidyanagar PS. Copy can be downloaded at https://ksp.karnataka.gov.in
+chat|9876543210|Hi Amma, reached Bengaluru safely. Will eat and sleep. Call you tomorrow
+chat|9876543210|This is my new WhatsApp number, delete the old one. - Suresh uncle
+chat|9876543210|Can you send me 500? I'm short for the trip, will return on Monday
+chat|9876543210|Bhai notes ka photo bhej de, kal viva hai
+job|9876543210|Internship at a Hubballi startup, stipend Rs 8000 per month, 3 months. Send CV to hr@example.test
+job|AD-TCSION-S|TCS NQT results are announced. Login to https://www.tcsion.com to see your score
+college|9876543210|Dear student, placement drive of Wipro on 18 Dec. Report to seminar hall at 9 am with 2 copies of resume
+delivery|VM-ZOMATO-S|Zomato: Your order from Sagar is on the way. Ravi will deliver in 12 mins
+refund|VM-MYNTRA-S|Refund of Rs 349 for your cancelled Myntra order has been processed to your bank account. It may take 5 days.
+promo|JD-DMARTR-S|Congratulations! You have earned 120 reward points on your purchase at DMart.
+promo|JD-PHONPE-P|Happy New Year! Get 20% cashback up to Rs 100 on first UPI payment. Open the PhonePe app. T&C apply
+news|9876543210|Kerala lottery result today: Karunya KR-600 first prize number announced
+game|JD-DREAMX-S|Dream11: You won Rs 45 in IND vs AUS contest. Check your wallet in the app
+govt|VM-NTAEXM-G|NEET UG 2026 application form is open. Apply at https://neet.nta.nic.in before 9 March
+govt|VM-PMKISN-G|PM Kisan: 20th instalment of Rs 2000 is credited to your bank account. Check on https://pmkisan.gov.in
+health|9876543210|Vaccination camp at Primary Health Centre on Sunday 10 am. Bring Aadhaar card.
+warning|VM-AADHAR-G|Never share your Aadhaar OTP. UIDAI never calls you. For help dial 1947
+warning|9876543210|Cyber police warning: fraudsters send fake challan APK on WhatsApp. Do not install. Call 1930 if cheated.
+chat|9876543210|कल सुबह 10 बजे बैंक जाना है, पासबुक ले आना
+utility|VM-INDANE-S|आपका गैस सिलेंडर कल डिलीवर होगा। राशि ₹855। धन्यवाद - इंडेन
+chat|9876543210|Bijli chali gayi hai yaar, inverter bhi band hai. Kab aayegi?
+chat|9876543210|Mera courier aaya kya? Address sahi diya tha na?
+finance|VM-GROWWW-S|SIP of Rs 1000 in your mutual fund is processed. Units will be allotted in 2 days. - Groww
+finance|JD-BAJAJF-S|Your loan EMI of Rs 4,350 is due on 05-01-27. Keep enough balance. - Bajaj Finserv
+chat|9876543210|Meeting shifted to 4 pm. Join on https://meet.google.com/abc-defg-hij
+ad|9876543210|Selling my old cycle, Rs 2500, good condition. Call 9123456780
+delivery|VM-MYNTRA-S|ನಿಮ್ಮ ಆರ್ಡರ್ ಇಂದು ತಲುಪಲಿದೆ
+chat|9876543210|Power cut in our area since morning, call the lineman 9123456780
+chat|9876543210|Your video went viral yaar! Send me the link, I will share with friends
+event|9876543210|Webinar at 5 pm, register free: https://www.meetup.com/hubli-coders/events/301234567
+exam|9876543210|Sure shot questions for VTU exam, join our Telegram group
+exam|9876543210|Download your admit card and send the exam fee of Rs 500 to the office before Friday
+shop|9876543210|Give us a Google review and get Rs 50 off on your next visit. Kamat Stores
+college|9876543210|Students must update Aadhaar in the college portal. For help contact the clerk 9123456780
+news|9876543210|Hubballi police arrest two in drugs case, seize cash worth Rs 5 lakh. Read more at https://www.thehindu.com/news/national/karnataka/
+news|9876543210|CBI arrests officer for taking Rs 5 lakh to transfer a file, court sends him to custody
+otp|JD-NETFLX-S|You will receive an OTP on this number. Do not share it with anyone. Netflix
+promo|JD-PAYTMM-P|Scan & pay at any shop with Paytm and get Rs 50 cashback. T&C apply
+event|9876543210|Scan the QR at the gate to claim your participation certificate
+tech|9876543210|Install AnyDesk on your laptop so I can fix the printer. Send me the ID when it opens
+tax|9876543210|ITR filing starts at Rs 499. Get your tax done before 31 July. CA Suresh 9123456780
+telecom|AE-AIRTEL-S|Your SIM plan will expire tomorrow. Download the Airtel Thanks app to recharge.
+family|9876543210|Papa hospital bill counter pe 5000 pay karna hai, aap aa rahe ho kya
+family|9876543210|Beta khana kha liya? Kal college ka fee bhej dungi
+family|9876543210|Bhai loan ka EMI bhar diya kya? Bank se call aaya tha
+edu|9876543210|UPI tip: you enter your UPI PIN only to pay, never to receive money
+work|9876543210|Invoice for November is attached. Please transfer the amount by Friday. Regards, Anil Traders
+work|9876543210|Parcel received at the office reception. Collect it before 6 pm
+lottery|9876543210|Kerala lottery result today, first prize Rs 80 lakh. Check your ticket on https://statelottery.kerala.gov.in
+army|9876543210|Army recruitment rally at Dharwad from 5 January. Register on https://joinindianarmy.nic.in
+army|9876543210|My cousin is posted in the Army. He is home on leave till Sunday
+gift|9876543210|Buy a gift card for Riya's birthday, meeting at 6 near the mall
+bank|9876543210|Go to the bank and update your passbook, it closes at 4
+bank|VM-SBIINB-S|Your SBI account statement for Nov is ready. Password is the last 5 digits of your mobile number and date of birth
+govt|VM-MYGOVT-G|Update your Aadhaar documents free till 14 June on https://myaadhaar.uidai.gov.in
+job|9876543210|Hi, we are hiring a video editor for our YouTube channel. Pay is 15000 per month. Send your work samples
+job|JD-NAUKRI-P|12 new part-time jobs in Hubli match your profile. View on https://www.naukri.com/jobs-in-hubli
+rent|9876543210|Advance 10000 and rent 6000 per month. Water connection is there. Call the owner 9123456780
+hindi|9876543210|बिजली का बिल जमा कर दिया है, रसीद अलमारी में है
+hindi|9876543210|मम्मी अस्पताल से घर आ गई हैं, सब ठीक है
+hindi|9876543210|नया फोन लिया है, नंबर वही है
+kannada|9876543210|ನಮಸ್ಕಾರ, ನಾಳೆ ಸಭೆ ಇದೆ. ದಯವಿಟ್ಟು ಬನ್ನಿ
+delivery|9876543210|Swiggy delivery, address is incomplete, please send location on WhatsApp
+insurance|VM-HDFCLI-S|Your HDFC Life premium is overdue and the policy will lapse. Pay at https://www.hdfclife.com or call 18600000000
+bank|VM-KOTAKB-T|Your Kotak Bank debit card has been blocked after 3 wrong PIN attempts. Set a new PIN in the Kotak app
+bank|AD-PNBSMS-S|Your KYC is due. Visit any PNB branch with your documents to avoid restrictions in your account

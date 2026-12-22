@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 WEB_DIR = Path(__file__).resolve().parent
 # app.js checks the same limit before sending.
-MAX_BODY = 256 * 1024
+MAX_BODY = 128 * 1024
 if __name__ == "__main__":
     sys.path.insert(0, str(WEB_DIR.parent))
 

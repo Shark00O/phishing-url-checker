@@ -1,8 +1,6 @@
 import re
 from functools import lru_cache
 
-import joblib
-
 # Each run of text is scanned once. A pattern that can restart at every word boundary
 # takes minutes on a long line such as a-a-a-a.
 ADDRESS = re.compile(r"(?<![^\s@])([^\w\s@]*)\w[^\s@]*@[^\s@]*\w")
@@ -17,6 +15,8 @@ def model_text(text):
 @lru_cache(maxsize=2)
 def load_model(path):
     try:
+        import joblib
+
         return joblib.load(path)
     except (OSError, EOFError, ValueError, ImportError, KeyError):
         return None
@@ -44,7 +44,10 @@ def message_evidence(result, text, model):
             result["score"] += 25
         result["reasons"].append("APK download link")
     if model is None:
-        result["info"].append("Spam model not loaded, using text checks only.")
+        return
+    letters = [c for c in text if c.isalpha()]
+    if sum(c.isascii() for c in letters) * 2 < len(letters):
+        result["info"].append("Spam model reads English only, so it was not used.")
     elif text.strip():
         probability = float(model.predict_proba([model_text(text)])[0, 1])
         result["info"].append(f"Spam model probability: {probability:.2f}")

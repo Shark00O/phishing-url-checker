@@ -1,9 +1,11 @@
 import re
 
+from .india_scams import add_scam_scripts
 from .phishing_checker import (
     CONTACT_NUMBER,
     CREDENTIALS,
     OFFICIAL_BYPASS,
+    SERVICE_NUMBER,
     add_text_combos,
     analyze_links,
     callback_numbers,
@@ -14,6 +16,7 @@ from .phishing_checker import (
     has_short_link,
     is_close_to_brand,
     mentioned,
+    plain_text,
     requested_secrets,
 )
 
@@ -35,7 +38,12 @@ DOWNLOAD_WORDS = [
 ]
 # IDs the banks really use, in the format Indian operators deliver: VM-HDFCBK-S.
 GENUINE_SENDER = re.compile(
-    r"[a-z]{2}-(?:hdfcbk|hdfcbn|axisbk|sbibnk)(?:-[a-z])?", re.IGNORECASE
+    r"(?:[a-z]{2}-)?(?:hdfcbk|hdfcbn|axisbk|sbibnk)(?:-[a-z])?", re.IGNORECASE
+)
+# HDFCBK56767, VK-650020-P, VM-HDFCBK-S, JX-I4CMHA-G or a bare HDFCBK.
+SENDER_ID = re.compile(
+    r"[A-Za-z]{2,10}[- ]?\d{3,8}(?:-[A-Za-z])?"
+    r"|(?:[A-Za-z]{2}-)?(?=\d*[A-Za-z])[A-Za-z0-9]{3,11}(?:-[A-Za-z])?"
 )
 # The same letters in any other format, such as HDFCBK-56767, are not a real ID.
 OFF_SENDER_IDS = ["hdfcbk", "sbibnk", "icicbk", "axisbk"]
@@ -76,25 +84,26 @@ def comparison_number(digits):
 
 
 def number_kind(number):
-    # returns "invalid", "short", "indian" or "foreign"
-    cleaned = number.strip().lstrip("+")
-    if re.search(r"[a-zA-Z]", cleaned):
-        # letter sender ids like HDFCBK56767 are valid sms senders
-        if re.fullmatch(
-            r"[A-Za-z]{2,10}[- ]?\d{3,8}|[A-Za-z]{2}-[A-Za-z]{6}(?:-[A-Za-z])?", cleaned
-        ):
-            return "short"
-        return "invalid"
-    digits = digits_of(cleaned)
+    # returns "invalid", "short", "service", "indian" or "foreign"
+    number = number.strip()
+    if re.search(r"[a-zA-Z]", number):
+        return "short" if SENDER_ID.fullmatch(number) else "invalid"
+    digits = digits_of(number)
     if len(digits) < 5:
         return "invalid"
-    if len(digits) in [5, 6]:
+    if number.startswith("+") or digits.startswith("00"):
+        digits = digits.removeprefix("00")
+        if not digits.startswith("91"):
+            return "foreign"
+        digits = digits[2:]
+    elif len(digits) in [5, 6]:
         return "short"
-    if (len(digits) == 12 and digits.startswith("91")) or (
-        len(digits) == 10 and digits[0] in "6789"
-    ):
-        return "indian"
-    return "foreign"
+    elif len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    if SERVICE_NUMBER.fullmatch(digits):
+        return "service"
+    # Indian phones show a foreign caller with + or 00, so the rest are local.
+    return "indian" if len(digits.removeprefix("0")) <= 10 else "foreign"
 
 
 def mentions_phone_digits(text):
@@ -108,7 +117,7 @@ def mentions_phone_digits(text):
 
 
 def check_phone(number, message, *, url_checker=None):
-    number = number.strip()
+    number = plain_text(number).strip()
     message = message or ""
 
     result = {
@@ -132,6 +141,8 @@ def check_phone(number, message, *, url_checker=None):
             result["reasons"] = ["This is too short to be a phone number."]
         return result
 
+    links, link_results = analyze_links(message, url_checker)
+    message = plain_text(message)
     lower = message.lower()
 
     asked = requested_secrets(message)
@@ -153,7 +164,6 @@ def check_phone(number, message, *, url_checker=None):
             "The number is not Indian, but the message claims to be from India."
         )
 
-    links, link_results = analyze_links(message, url_checker)
     short_link = has_short_link(links)
     if short_link:
         result["score"] += 20
@@ -173,7 +183,9 @@ def check_phone(number, message, *, url_checker=None):
 
     sender_digits = comparison_number(digits_of(number))
     for other in callback_numbers(message):
-        if comparison_number(other) != sender_digits:
+        # Nobody can call a sender ID back, so a real one may give an office landline.
+        office = kind == "short" and re.fullmatch(r"0\d{10}", other)
+        if comparison_number(other) != sender_digits and not office:
             result["score"] += 20
             result["reasons"].append("It asks you to call a different number.")
             break
@@ -186,7 +198,7 @@ def check_phone(number, message, *, url_checker=None):
             )
             break
 
-    if kind != "short" and mentioned(message, COMPANY_CLAIMS):
+    if kind in ("indian", "foreign") and mentioned(message, COMPANY_CLAIMS):
         result["score"] += 15
         result["reasons"].append(
             "A normal mobile number is used for a bank or company message."
@@ -216,6 +228,8 @@ def check_phone(number, message, *, url_checker=None):
         result["reasons"].append("Link is hidden behind plain words.")
 
     risky_link = short_link or any(r["score"] >= 30 for r in link_results)
+    risky = any(r["score"] >= 30 for r in link_results)
+    add_scam_scripts(result, message, links, risky)
     add_text_combos(
         result,
         message,

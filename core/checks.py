@@ -18,6 +18,17 @@ from .phone_checker import check_phone
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Enough for any real email. More would let one request tie up the server.
+MAX_LINKS = 100
+
+
+def storable(value):
+    # Pasted text can hold half of a broken emoji, which cannot be saved or sent.
+    if isinstance(value, str):
+        return value.encode("utf-8", "replace").decode()
+    return value
+
+
 class Checker:
     def __init__(self, data_dir=None, online=None, personal=False):
         default_dir = (
@@ -40,7 +51,13 @@ class Checker:
         self.cache = FeedCache(self.data / "feeds_cache.db")
         self.personal = self.data / "my_blocklist.db" if personal else None
         self.seed = ROOT / "data/spam_numbers.db"
-        self.model = load_model(ROOT / "models/sms_spam_model.pkl")
+        # The bundled model learned from old UK and Singapore texts. On Indian messages it
+        # scored genuine bank alerts as high as scams, so it stays off unless asked for.
+        self.model = (
+            load_model(ROOT / "models/sms_spam_model.pkl")
+            if os.environ.get("PHISHING_CHECKER_SPAM_MODEL") == "1"
+            else None
+        )
         self.stop = threading.Event()
 
     def start(self):
@@ -56,10 +73,15 @@ class Checker:
         threading.Thread(target=refresh, daemon=True, name="feed-refresh").start()
 
     def check(self, kind, fields):
+        fields = {key: storable(value) for key, value in fields.items()}
         checked = {}
+        skipped = []
 
         def url_score(value):
             if value not in checked:
+                if len(checked) >= MAX_LINKS:
+                    skipped.append(value)
+                    return {"score": 0, "reasons": [], "info": []}
                 live = self.online and len(checked) < 4 and len(value) <= 8192
                 r = assess_url(
                     value,
@@ -140,6 +162,8 @@ class Checker:
             info.extend(
                 f"Link {i}: {s}" for s in link["reasons"] if s.endswith(" feed")
             )
+        if skipped:
+            info.append(f"Only the first {MAX_LINKS} links were checked.")
         if any(link.get("listed") for link in checked.values()):
             r["score"] = max(r["score"], 60)
             r["reasons"].append("A link in this text is a known phishing page.")

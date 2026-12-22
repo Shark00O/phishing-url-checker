@@ -1,3 +1,4 @@
+from .india_scams import add_scam_scripts
 from .phishing_checker import (
     CONTACT_NUMBER,
     CREDENTIALS,
@@ -12,6 +13,7 @@ from .phishing_checker import (
     has_pressure,
     has_short_link,
     mentioned,
+    plain_text,
     requested_secrets,
 )
 
@@ -28,7 +30,6 @@ CLAIM_WORDS = [
     "job offer",
     "you have been selected",
     "lottery",
-    "cashback",
 ]
 FORWARD_WORDS = ["forward this", "share this", "send this to", "forward it to"]
 GENERIC_GREETINGS = ["dear customer", "dear user", "dear sir", "dear madam"]
@@ -55,9 +56,9 @@ def check_message(text, *, url_checker=None):
         result["reasons"] = ["No message entered."]
         return result
 
-    lower = text.lower()
-
     links, link_results = analyze_links(text, url_checker)
+    text = plain_text(text)
+    lower = text.lower()
     worst_score = max((r["score"] for r in link_results), default=0)
     if worst_score >= 30:
         result["score"] += 30 if worst_score >= 60 else 20
@@ -85,9 +86,10 @@ def check_message(text, *, url_checker=None):
             break
 
     if mentioned(text) or any(w in lower for w in ("delivery", "government", "govt")):
-        result["score"] += 20
+        result["score"] += 10
         result["reasons"].append(
-            "It pretends to be from a bank, delivery company, job or government office."
+            "It names a bank, delivery company, job or government office. Scammers often "
+            "copy them."
         )
 
     short_link = has_short_link(links)
@@ -106,7 +108,7 @@ def check_message(text, *, url_checker=None):
 
     for word in CLAIM_WORDS:
         if word in lower:
-            result["score"] += 20
+            result["score"] += 15
             result["reasons"].append(
                 "It offers a free gift, prize or job with no clear sender."
             )
@@ -132,6 +134,7 @@ def check_message(text, *, url_checker=None):
         result["score"] += 15
         result["reasons"].append("Link is hidden behind plain words.")
 
+    add_scam_scripts(result, text, links, worst_score >= 30)
     add_text_combos(
         result, text, asked, short_link or worst_score >= 30, bool(links or has_number)
     )
