@@ -1,9 +1,14 @@
-# Builds the Windows app. Start it from the Actions tab, then download the two files
-# from the finished run and attach them to a release.
+# Builds the Windows app when its files change, or from the Actions tab. Download the
+# files from the finished run and attach them to a release.
 name: Windows app
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/windows-app.yml
+      - desktop/**
+      - requirements.txt
 
 permissions:
   contents: read
@@ -23,6 +28,17 @@ jobs:
       - name: Build the folder and the single file
         shell: cmd
         run: call desktop\build_exe.bat && call desktop\build_exe_onefile.bat
+      - name: Check that both copies start
+        shell: pwsh
+        env:
+          PHISHING_CHECKER_OFFLINE: "1"
+        run: |
+          foreach ($exe in "dist\PhishingChecker\PhishingChecker.exe", "dist\onefile\PhishingChecker.exe") {
+            $app = Start-Process $exe -PassThru
+            Start-Sleep 20
+            if ($app.HasExited) { throw "$exe closed with code $($app.ExitCode)" }
+            taskkill /T /F /PID $app.Id
+          }
       - name: Write checksums
         shell: pwsh
         run: |
