@@ -106,7 +106,7 @@ I run `python desktop/main.py` for the desktop app or `python web/app.py` for th
 
 ### Windows download
 
-The [Releases page](https://github.com/Shark00O/phishing-url-checker/releases) has `PhishingChecker.exe`. The v1.0 file there is older than this page and does not have the checks for Indian scams. The app is unsigned, so Windows may warn before it opens. GitHub shows a SHA-256 checksum next to the file, and I can compare my download against it.
+The [Releases page](https://github.com/Shark00O/phishing-url-checker/releases) has two downloads. `PhishingChecker.exe` runs on its own. `PhishingChecker-Windows.zip` starts faster: I extract it and run `PhishingChecker.exe` inside, with `_internal` beside it. The app is unsigned, so Windows may warn before it opens. GitHub shows a SHA-256 checksum next to each file, and I can compare my download against it.
 
 To build a new one without a Windows PC, I open the **Actions** tab on GitHub, choose **Windows app** and select **Run workflow**. The finished run has the single file, a ZIP of the folder version and their checksums to attach to a release. On a Windows PC I use these commands in the same environment. They write to `dist\PhishingChecker` and `dist\onefile\PhishingChecker.exe`.
 
@@ -153,7 +153,7 @@ To send Yes votes to a Google Form, I put its HTTPS link in `settings.json` as `
 ## Things that are not perfect yet
 
 - Scams change every week. New wording can slip through, and a real notice can score high.
-- It reads English, Hinglish and Hindi. In Kannada, Tamil, Telugu and other languages it checks only links, numbers and English words.
+- It reads English, Hinglish and Hindi. In Tamil, Telugu, Bengali, Marathi, Kannada and other languages it checks only links, numbers and English words.
 - The list of official sites is short. A real company site that is missing gets a Medium warning.
 - The feed has about 300 current links from around the world, so few Indian scams are in it.
 - The phone list is a small historical snapshot. Short codes have no carrier lookup. WHOIS can hide dates and some shorteners refuse HEAD requests. I cannot authenticate a sender from a pasted address.

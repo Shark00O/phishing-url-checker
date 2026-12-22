@@ -20,7 +20,7 @@ parcel|9876543210|India Post: Your package has arrived at the warehouse and we a
 lottery|9876543210|Congratulations! Your WhatsApp number has won 25 Lakh in KBC Jio Lucky Draw 2026. Contact lottery manager Rana Pratap Singh on WhatsApp 9123456780 to claim
 lottery|9876543210|बधाई हो! आपने केबीसी लॉटरी में 25 लाख रुपये जीते हैं। इनाम पाने के लिए व्हाट्सएप करें 9123456780
 rewards|9876543210|Dear value customer, your SBI NetBanking Reward Points (Rs 9980.00) will expire today! Now redeem through SBI REWARD App install & claim your reward by cash deposit in your account. SBI Reward.apk
-apk|9876543210|Traffic violation challan No KA25 issued on your vehicle. Download RTO Challan.apk to view the photo and pay fine
+apk|9876543210|Traffic violation challan No DL01 issued on your vehicle. Download RTO Challan.apk to view the photo and pay fine
 invest|9876543210|Join our VIP WhatsApp group for free stock tips. 100% guaranteed profit, 30% daily returns. Limited seats. https://chat.whatsapp.com/AbCdEf
 loan|9876543210|Your personal loan of Rs 5,00,000 is approved without any documents. Low CIBIL ok. Pay processing fee Rs 1999 and get money in 10 minutes. WhatsApp 9123456780
 tax|9876543210|Income Tax Dept: You are eligible for a refund of Rs 15,490. Your account no. 5XXXXX6777 is not verified. Verify here https://incometax-refund.online/claim
@@ -93,15 +93,15 @@ invest|9876543210|Crypto mining app: deposit 1000 and withdraw 2500 in 2 hours. 
 upi|9876543210|Your Google Pay account got a scratch card of 1999. Tap to pay and collect it in your bank https://gpay-scratch.win
 custody|9876543210|Dear Parent, your son is in police custody with friends in a serious case. Send 50,000 immediately to release him. Inspector Vikram 9123456780
 apk|9876543210|Ration card e-KYC last date aaj hai. Is app se kare RationKYC.apk nahi to naam kat jayega
-electricity|9876543210|HESCOM final reminder, RR number arrears. To avoid disconnection at 9 pm call Assistant Engineer 9123456780
-challan|9876543210|Traffic police: KA63 challan 1500 unpaid, court case will be filed. Pay now https://parivahan-echallan.in.net
+electricity|9876543210|BSES final reminder, bill arrears. To avoid disconnection at 9 pm call Assistant Engineer 9123456780
+challan|9876543210|Traffic police: MH12 challan 1500 unpaid, court case will be filed. Pay now https://parivahan-echallan.in.net
 newnumber|9876543210|मैं आपका रिश्तेदार बोल रहा हूँ, नया नंबर है। अस्पताल में हूँ, 15000 रुपये तुरंत गूगल पे करो
 otp|9876543210|आपके क्रेडिट कार्ड की लिमिट बढ़ाने के लिए कार्ड नंबर और सीवीवी बताएं
 order|9876543210|Your Amazon order 405-12 of iPhone 15 Rs 79,900 is confirmed. To cancel call customer care 9123456780
 social|9876543210|Telegram premium free for 1 year! Login with your number: telegram-gift.top
 apk|9876543210|Ayushman card holders get Rs 5 lakh. Download AyushmanBharat.apk and fill bank details
 coin|9876543210|This is RBI officer. Old 5 rupee coin with Vaishno Devi will give you 10 lakh. WhatsApp photo and pay registration 999
-army|9876543210|Flat for rent in Bengaluru, I am army officer posted in J&K. Pay refundable token 5000 to visit, scan QR
+army|9876543210|Flat for rent in Mumbai, I am army officer posted in J&K. Pay refundable token 5000 to visit, scan QR
 otp|9876543210|Credit card annual charge Rs 4,999 will be deducted. To stop it share OTP received on your phone
 friend|9876543210|Is this Bhabhi ji's number? Sorry wrong number. You seem nice. I trade gold, made 3 lakh last week, I can teach you
 social|9876543210|Vote for my daughter in the dance contest, just login here with your phone number http://vote-dance.site
@@ -184,7 +184,7 @@ scheme|9876543210|PM Awas Yojana 2026 new list is out. Pay 2,500 form charge and
 gift|9876543210|Hi dear, I have sent a parcel with laptop and pounds from London. Pay the airport charge to the officer and receive it
 gas|9876543210|Indane: your gas KYC failed, connection will be stopped tonight. Send OTP to our agent 9123456780
 hospital|9876543210|Your brother had an accident and needs operation. Deposit 40,000 now to this UPI, doctor is waiting
-rent|9876543210|Fully furnished 2BHK in Koramangala only 9,000. I am abroad, pay one month advance and the key comes by courier
+rent|9876543210|Fully furnished 2BHK in Powai only 9,000. I am abroad, pay one month advance and the key comes by courier
 crypto|9876543210|USDT to INR best rate, 10% extra. Send first and get money in 5 minutes. Telegram @usdtking
 challan|9876543210|Mandatory e-challan notice for your bike. Pay within 24 hours or licence will be cancelled https://echallan-parivahan.help
 code|9876543210|Hello, this is WhatsApp team. Your account is being logged in on another phone. Send the 6 digit code to stop it

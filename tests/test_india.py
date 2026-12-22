@@ -70,7 +70,7 @@ def test_otp_warning_or_delivery_code_is_not_a_request(text):
         ("09876543210", "indian"),
         ("+91 98765 43210", "indian"),
         ("0091 98765 43210", "indian"),
-        ("0836 221 2345", "indian"),
+        ("022 2212 3456", "indian"),
         ("९८७६५४३२१०", "indian"),
         ("1800 1234", "service"),
         ("1800 000 0001", "service"),
@@ -125,7 +125,7 @@ def test_fake_link_is_not_low(url):
         "https://www.ndtv.com/business/paytm-payments-bank-rbi-kyc-update-news-5012345",
         "https://docs.google.com/forms/d/e/1FAIpQLSd_abcdef/viewform",
         "https://my-portfolio.vercel.app",
-        "https://food-blog.blogspot.com/2026/12/girmit.html",
+        "https://food-blog.blogspot.com/2026/12/samosa.html",
         "https://www.wonderla.com",
         "https://kotaku.com",
     ],
@@ -150,7 +150,7 @@ def test_a_message_is_not_a_url(text):
         ("Update PAN at sbi-kyc.xyz/login today", ["sbi-kyc.xyz/login"]),
         ("Visit HDFCBANK-KYC.XYZ now", ["HDFCBANK-KYC.XYZ"]),
         ("Get it (https://example.test/a.exe).", ["https://example.test/a.exe"]),
-        ("See https://en.wikipedia.org/wiki/Hubli_(city)", None),
+        ("See https://en.wikipedia.org/wiki/Agra_(city)", None),
         ("I am home.In the evening we go. ok.so what", []),
         ("Send notes.zip and main.py to desk@example.com", []),
     ],
@@ -158,7 +158,7 @@ def test_a_message_is_not_a_url(text):
 def test_links_in_text(text, links):
     found = [href for _, href in extract_links(text)]
     assert found == (
-        ["https://en.wikipedia.org/wiki/Hubli_(city)"] if links is None else links
+        ["https://en.wikipedia.org/wiki/Agra_(city)"] if links is None else links
     )
 
 

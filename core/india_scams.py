@@ -264,7 +264,7 @@ FOREIGN_FORTUNE = signs(
 )
 NEEDS_HELP = signs(r"help|receive|partner|trust|share|claim")
 EXAM_PAPER = signs(
-    r"(?:neet|jee|kpsc|ssc|upsc|psi|kset|board|exam|question) (?:\w+ ){0,3}papers?"
+    r"(?:neet|jee|ssc|upsc|[bmr]psc|uppsc|tnpsc|kpsc|board|exam|question) (?:\w+ ){0,3}papers?"
 )
 LEAKED = signs(r"before (?:the )?exam|leak|same questions|100 ?%|guarant")
 BIG_WIN = signs(
