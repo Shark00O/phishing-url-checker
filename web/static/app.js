@@ -61,6 +61,7 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const maxBody = 256 * 1024; // web/app.py enforces the same limit.
 const historyKey = "phishing-checker.v1.history";
 
 function blockKey(number) {
@@ -220,12 +221,18 @@ for (const form of forms) {
       try { fields.personal_match = localStorage.getItem(blockKey(fields.number)) === "1"; }
       catch { listUnavailable = true; }
     }
+    const body = JSON.stringify(fields);
+    if (new Blob([body]).size > maxBody) {
+      status.textContent = "This text is too long. Paste only the part you want to check.";
+      tabState.request = null;
+      return;
+    }
     submit.disabled = true;
     status.textContent = "Checking…";
     try {
       const response = await fetch("/api/check-" + kind, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields), signal: request.signal, cache: "no-store",
+        body, signal: request.signal, cache: "no-store",
       });
       const data = await response.json();
       if (tabState.request !== request) return;

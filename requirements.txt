@@ -7,4 +7,3 @@ scikit-learn==1.9.1
 joblib==1.6.0
 checkdmarc==6.0.4
 dnspython==2.9.2
-beautifulsoup4==4.15.0

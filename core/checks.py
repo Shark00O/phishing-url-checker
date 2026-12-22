@@ -140,6 +140,9 @@ class Checker:
             info.extend(
                 f"Link {i}: {s}" for s in link["reasons"] if s.endswith(" feed")
             )
+        if any(link.get("listed") for link in checked.values()):
+            r["score"] = max(r["score"], 60)
+            r["reasons"].append("A link in this text is a known phishing page.")
         r["score"] = min(100, r["score"])
         r["band"] = get_band(r["score"])
         return r

@@ -148,3 +148,14 @@ def test_page_and_assets_are_served(request_web):
         assert status == 200
         assert content_type in headers["Content-Type"]
         assert body.strip()
+
+
+def test_oversized_text_is_refused(request_web):
+    allowed = {"text": "a " * 50_000}
+    assert request_web("POST", "/api/check-message", allowed)[0] == 200
+    status, headers, body = request_web(
+        "POST", "/api/check-message", {"text": "a " * 140_000}
+    )
+    assert status == 413
+    assert headers["Cache-Control"] == "no-store"
+    assert "too long" in json.loads(body)["detail"]

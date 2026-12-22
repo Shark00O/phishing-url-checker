@@ -3,13 +3,17 @@ import time
 from datetime import UTC, datetime
 from functools import lru_cache
 
-import tldextract
 import whois
 
 from .feed_check import expand_short_url
-from .phishing_checker import URL_SHORTENERS, check_url, get_band, link_host
+from .phishing_checker import (
+    URL_SHORTENERS,
+    check_url,
+    get_band,
+    link_host,
+    suffixes,
+)
 
-suffixes = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.IGNORECASE)
 
 
@@ -81,13 +85,17 @@ def assess_url(url, cache, age=age_days, expand=expand_short_url):
                     r["reasons"].extend(destination["reasons"])
         else:
             r["info"].append("Could not resolve the short link.")
-    matched, notes = cache.evidence(urls)
+    matched, listed, notes = cache.evidence(urls)
     r["info"].extend(notes)
     if matched:
         r["score"] += 40
         r["reasons"].extend(
             "URL is in the " + name + " feed" for name in sorted(matched)
         )
+    r["listed"] = listed
+    if listed:
+        # A listed page is known phishing. Another page on its host only adds points.
+        r["score"] = max(r["score"], 60)
     days = age(host)
     r["info"].append(
         "Could not check domain age." if days is None else f"Domain age: {days} days."

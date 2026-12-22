@@ -10,6 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 WEB_DIR = Path(__file__).resolve().parent
+# app.js checks the same limit before sending.
+MAX_BODY = 256 * 1024
 if __name__ == "__main__":
     sys.path.insert(0, str(WEB_DIR.parent))
 
@@ -51,6 +53,32 @@ class PhoneInput(BaseModel):
 
 class MessageInput(BaseModel):
     text: str
+
+
+class BodyLimit:
+    """Stop reading a request as soon as it passes the limit."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        size = 0
+
+        async def limited():
+            nonlocal size
+            message = await receive()
+            size += len(message.get("body", b""))
+            if size > MAX_BODY:
+                raise HTTPException(
+                    status_code=413,
+                    detail="This text is too long. Paste only the part you want to check.",
+                )
+            return message
+
+        await self.app(scope, limited if scope["type"] == "http" else receive, send)
+
+
+app.add_middleware(BodyLimit)
 
 
 @app.middleware("http")

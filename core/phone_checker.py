@@ -13,6 +13,7 @@ from .phishing_checker import (
     has_pressure,
     has_short_link,
     is_close_to_brand,
+    mentioned,
     requested_secrets,
 )
 
@@ -32,6 +33,11 @@ DOWNLOAD_WORDS = [
     "download the apk",
     ".apk",
 ]
+# IDs the banks really use, in the format Indian operators deliver: VM-HDFCBK-S.
+GENUINE_SENDER = re.compile(
+    r"[a-z]{2}-(?:hdfcbk|hdfcbn|axisbk|sbibnk)(?:-[a-z])?", re.IGNORECASE
+)
+# The same letters in any other format, such as HDFCBK-56767, are not a real ID.
 OFF_SENDER_IDS = ["hdfcbk", "sbibnk", "icicbk", "axisbk"]
 INDIAN_CLAIMS = [
     "bank",
@@ -141,7 +147,7 @@ def check_phone(number, message, *, url_checker=None):
             result["reasons"].append("It asks you to download an app from a link.")
             break
 
-    if kind == "foreign" and any(word in lower for word in INDIAN_CLAIMS):
+    if kind == "foreign" and mentioned(message, INDIAN_CLAIMS):
         result["score"] += 25
         result["reasons"].append(
             "The number is not Indian, but the message claims to be from India."
@@ -180,7 +186,7 @@ def check_phone(number, message, *, url_checker=None):
             )
             break
 
-    if kind != "short" and any(word in lower for word in COMPANY_CLAIMS):
+    if kind != "short" and mentioned(message, COMPANY_CLAIMS):
         result["score"] += 15
         result["reasons"].append(
             "A normal mobile number is used for a bank or company message."
@@ -191,7 +197,7 @@ def check_phone(number, message, *, url_checker=None):
         result["reasons"].append("It uses words that push you to click now.")
 
     # hidden check 11: sender id that looks like a bank but is slightly off
-    if re.search(r"[a-zA-Z]{4,}", number):
+    if re.search(r"[a-zA-Z]{4,}", number) and not GENUINE_SENDER.fullmatch(number):
         name = re.sub(r"[^a-z]", "", number.lower())
         if any(off in name for off in OFF_SENDER_IDS) or is_close_to_brand(name):
             result["score"] += 20

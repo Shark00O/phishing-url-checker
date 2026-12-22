@@ -1,5 +1,4 @@
 from .phishing_checker import (
-    BRAND_WORDS,
     CONTACT_NUMBER,
     CREDENTIALS,
     OFFICIAL_BYPASS,
@@ -12,6 +11,7 @@ from .phishing_checker import (
     has_hidden_link,
     has_pressure,
     has_short_link,
+    mentioned,
     requested_secrets,
 )
 
@@ -84,18 +84,11 @@ def check_message(text, *, url_checker=None):
             )
             break
 
-    for word in BRAND_WORDS:
-        if (
-            word in lower
-            or "delivery" in lower
-            or "government" in lower
-            or "govt" in lower
-        ):
-            result["score"] += 20
-            result["reasons"].append(
-                "It pretends to be from a bank, delivery company, job or government office."
-            )
-            break
+    if mentioned(text) or any(w in lower for w in ("delivery", "government", "govt")):
+        result["score"] += 20
+        result["reasons"].append(
+            "It pretends to be from a bank, delivery company, job or government office."
+        )
 
     short_link = has_short_link(links)
     if short_link:

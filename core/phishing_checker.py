@@ -3,6 +3,8 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
+import tldextract
+
 # short list, not complete
 SUSPICIOUS_TLDS = [
     "zip",
@@ -47,6 +49,38 @@ BRAND_WORDS = [
     "uber",
     "bank",
 ]
+
+# Sites these brands really use. Every name under .bank.in is also genuine, because
+# RBI only lets registered banks have one.
+OFFICIAL_SITES = {
+    "paypal.com",
+    "amazon.com",
+    "amazon.in",
+    "amazon.co.uk",
+    "google.com",
+    "google.co.in",
+    "microsoft.com",
+    "microsoftonline.com",
+    "apple.com",
+    "instagram.com",
+    "facebook.com",
+    "netflix.com",
+    "whatsapp.com",
+    "flipkart.com",
+    "paytm.com",
+    "phonepe.com",
+    "hdfcbank.com",
+    "sbi.co.in",
+    "onlinesbi.sbi",
+    "icicibank.com",
+    "axisbank.com",
+    "kotak.com",
+    "zomato.com",
+    "swiggy.com",
+    "olacabs.com",
+    "uber.com",
+    "ubereats.com",
+}
 
 # common ways people fake a brand with look-alike characters
 MISSPELLINGS = [
@@ -116,6 +150,22 @@ ACTION_WORDS = [
     "reset",
     "helpdesk",
 ]
+
+# These brands also sit inside ordinary words: pineapple, taxis, scholarship, tuber.
+# They count only as a word of their own or joined to one of these endings.
+BRAND_ENDINGS = "|".join(
+    [
+        *ACTION_WORDS,
+        *("app", "bank", "cabs", "card", "care", "customer", "eats", "help", "id"),
+        *("india", "money", "net", "offer", "online", "pay", "refund", "reward"),
+    ]
+)
+BRAND_PATTERNS = {
+    word: re.compile(rf"(?<![a-z]){word}(?:{BRAND_ENDINGS}|s?(?![a-z]))")
+    for word in ("apple", "axis", "ola", "uber")
+}
+BRAND_PATTERNS["sbi"] = re.compile(r"(?<![a-z])sbi|sbi(?![a-z])")
+BRAND_PATTERNS["bank"] = re.compile(r"(?<![a-z])(?:net)?bank(?!rupt)|bank(?![a-z])")
 
 # common misspellings used by the spelling check in the other checkers
 SPELLING_MISTAKES = [
@@ -205,8 +255,73 @@ def check_text_links(text):
     return analyze_links(text)[1]
 
 
+suffixes = tldextract.TLDExtract(
+    suffix_list_urls=(), cache_dir=None, extra_suffixes=("bank.in",)
+)
+
+
+def site_name(host):
+    # sbi.co.in is one site. Suffixes missing from the list use the last two labels.
+    return suffixes(host).top_domain_under_public_suffix or ".".join(
+        host.split(".")[-2:]
+    )
+
+
+def is_official(host):
+    site = site_name(host)
+    return site in OFFICIAL_SITES or site.endswith(".bank.in")
+
+
+def mentioned(text, words=BRAND_WORDS):
+    # the listed words a text names, skipping brands found inside ordinary words
+    lower = text.lower()
+    return [
+        word
+        for word in words
+        if (
+            BRAND_PATTERNS[word].search(lower)
+            if word in BRAND_PATTERNS
+            else word in lower
+        )
+    ]
+
+
+def browser_url(url):
+    # Browsers read a backslash before ? or # as a slash, so it ends the host name.
+    url = url.strip()
+    head = re.match(r"[^?#]*", url)[0]
+    fixed = re.sub(
+        r"^(https?):/*", r"\1://", head.replace("\\", "/"), flags=re.IGNORECASE
+    )
+    return fixed + url[len(head) :]
+
+
+def decoy_text(url):
+    # Return (text posing as the site, its symbol) from https://decoy@real or
+    # https://real\decoy. The browser ignores the decoy.
+    url = url.strip()
+    if re.match(r"mailto:", url, re.IGNORECASE) or re.fullmatch(
+        r"(?!www\.)[^\s/\\:@?#]+@[^\s/\\:@?#]+", url, re.IGNORECASE
+    ):
+        return "", ""  # an ordinary email address
+    shown = re.sub(r"^[a-z][a-z0-9+.-]*:(?=[/\\])", "", url, flags=re.IGNORECASE)
+    shown = re.split(r"[/?#]", shown.lstrip("/\\"), maxsplit=1)[0]
+    real, slash, after = shown.partition("\\")
+    if slash:
+        return after, "backslash"
+    return real.rpartition("@")[0], "@"
+
+
+def names_a_site(text):
+    return bool(mentioned(text)) or any(
+        suffixes(name.strip(".")).top_domain_under_public_suffix
+        for name in re.findall(r"[\w.-]+", text)
+    )
+
+
 def link_host(url):
     try:
+        url = browser_url(url)
         if "://" not in url and not url.startswith("//"):
             url = "//" + url
         return (urlparse(url).hostname or "").lower().rstrip(".")
@@ -344,12 +459,7 @@ def add_text_combos(result, text, asked, risky_link, has_contact):
         result["reasons"].append(
             "It asks for a secret, has a risky link, and pushes you to act fast, all together."
         )
-    lower = text.lower()
-    if (
-        has_contact
-        and asked & COMBO_SECRETS
-        and any(brand in lower for brand in BRAND_WORDS)
-    ):
+    if has_contact and asked & COMBO_SECRETS and mentioned(text):
         result["score"] += 10
         result["reasons"].append(
             "It uses a brand name, a link or number, and asks for a secret together."
@@ -392,17 +502,28 @@ def edit_distance_at_most(a, b, limit):
 DIGIT_SWAPS = {"l": "1", "o": "0", "s": "5", "i": "1", "e": "3", "a": "4"}
 
 
+# Too short or too common to guess a typo from: cola, band, tank.
+NO_TYPO_CHECK = {"ola", "bank"}
+# Real names that are a small edit away from a listed brand.
+REAL_NAMES = {"amazing", "axios", "kodak"}
+
+
 def is_close_to_brand(label, brand_list=None):
-    # true if a domain label looks like a fake of a real brand:
-    # 1 or 2 letters off, or the brand with letters swapped for digits
+    # true if a domain label looks like a fake of a real brand: the same letters
+    # reordered, 1 letter off (2 for longer brands) or letters swapped for digits
     if brand_list is None:
         brand_list = BRAND_WORDS
     compact = label.lower().replace("-", "")
     clean = re.sub(r"[0-9]", "", compact)
-    if len(compact) < 4 or clean in brand_list:
+    if len(compact) < 4 or clean in brand_list or compact in REAL_NAMES:
         return False
     for brand in brand_list:
-        if len(clean) >= 4 and edit_distance_at_most(clean, brand, 2):
+        if brand in NO_TYPO_CHECK:
+            continue
+        limit = 2 if len(brand) > 5 else 1
+        if len(clean) >= 4 and (
+            sorted(clean) == sorted(brand) or edit_distance_at_most(clean, brand, limit)
+        ):
             return True
         if len(compact) == len(brand) and all(
             char == letter or char == DIGIT_SWAPS.get(letter)
@@ -414,13 +535,14 @@ def is_close_to_brand(label, brand_list=None):
 
 def brand_plus_action(host):
     # Search the hostname labels before the suffix.
-    text = host.lower().rstrip(".").rsplit(".", 1)[0]
-    for brand in BRAND_WORDS:
-        if brand in text:
-            others = text.replace(brand, " ")
-            for action in ACTION_WORDS:
-                if action in others:
-                    return True
+    host = host.lower().rstrip(".")
+    if is_official(host):
+        return False
+    text = host.rsplit(".", 1)[0]
+    for brand in mentioned(text):
+        others = text.replace(brand, " ")
+        if any(action in others for action in ACTION_WORDS):
+            return True
     return False
 
 
@@ -439,7 +561,7 @@ def check_url(url):
 
     text = result["url"]
     # no scheme: treat as https for parsing
-    parse_url = text
+    parse_url = browser_url(text)
     if parse_url.startswith("//"):
         parse_url = "https:" + parse_url
     elif "://" not in parse_url:
@@ -460,7 +582,11 @@ def check_url(url):
 
     path_query = parsed.path + ("?" + parsed.query if parsed.query else "")
 
-    if text.lower().startswith("http://"):
+    site = site_name(host)
+    subdomains = host.removesuffix(site).rstrip(".").split(".") if host != site else []
+    official = is_official(host)
+
+    if parse_url.lower().startswith("http://"):
         result["score"] += 15
         result["reasons"].append("Uses http, not https.")
 
@@ -472,16 +598,28 @@ def check_url(url):
         result["score"] += 25
         result["reasons"].append("Domain uses punycode or look-alike characters.")
 
-    if "@" in text:
+    decoy, symbol = decoy_text(text)
+    if decoy or parsed.username is not None:
         result["score"] += 25
-        result["reasons"].append("Has an @ symbol, which can hide the real site.")
+        result["reasons"].append(
+            f"Has {'a' if symbol == 'backslash' else 'an'} {symbol}"
+            f"{' symbol' if symbol == '@' else ''}, which can hide the real site."
+        )
+        if names_a_site(decoy):
+            result["score"] += 35
+            result["reasons"].append(
+                "The address pretends to be another site. It really opens " + host + "."
+            )
+    elif "@" in parsed.query + parsed.fragment:
+        # Phishing links often carry the victim's address. A profile path such as
+        # youtube.com/@name is normal.
+        result["score"] += 25
+        result["reasons"].append("Has an email address or @ symbol after the page.")
 
     # brand word in subdomain, path or query but not in the main domain
-    outside = host.split(".")[0:-2] + [parsed.path.lower(), parsed.query.lower()]
-    outside_text = " ".join(outside)
-    main_domain = " ".join(host.split(".")[-2:])
-    for word in BRAND_WORDS:
-        if word in outside_text and word not in main_domain:
+    outside_text = " ".join([*subdomains, parsed.path, parsed.query])
+    for word in mentioned(outside_text):
+        if word not in site:
             result["score"] += 25
             result["reasons"].append(
                 "A brand or bank name appears outside the main domain."
@@ -489,7 +627,9 @@ def check_url(url):
             break
 
     label = host.removeprefix("www.").split(".", 1)[0]
-    if any(fake in host for fake in MISSPELLINGS):
+    if official:
+        pass  # a real brand site cannot be a typo of itself
+    elif any(fake in host for fake in MISSPELLINGS):
         result["score"] += 30
         result["reasons"].append("Domain looks like a misspelled brand name.")
     elif is_close_to_brand(label):
@@ -498,7 +638,7 @@ def check_url(url):
     else:
         # Check the label before the suffix if the first typo check missed.
         # An exact brand also scores here outside the six suffixes below.
-        far_label = host.split(".")[-2] if host.count(".") >= 1 else host
+        far_label = site.split(".")[0]
         end_tld = host.rsplit(".", 1)[-1]
         if (
             far_label in BRAND_WORDS
@@ -524,7 +664,6 @@ def check_url(url):
             "Domain uses a brand name with login, verify or secure words."
         )
 
-    subdomains = host.split(".")[:-2]
     if len(subdomains) > 3:
         result["score"] += 15
         result["reasons"].append("Has a lot of subdomains.")
@@ -543,11 +682,9 @@ def check_url(url):
             "Domain uses a lot of hyphens or numbers to look like a brand."
         )
     else:
-        for word in BRAND_WORDS:
-            if (
-                word in host
-                and re.search(r"[-0-9]", host.replace(word, ""))
-                and any(c.isdigit() for c in host)
+        for word in mentioned(host):
+            if re.search(r"[-0-9]", host.replace(word, "")) and any(
+                c.isdigit() for c in host
             ):
                 result["score"] += 15
                 result["reasons"].append(
@@ -592,9 +729,8 @@ def check_url(url):
         result["reasons"].append("URL has hidden characters.")
 
     # hidden check 16: real domain hidden at the far right, brand early in subdomains
-    sub_labels = host.split(".")[:-2]
-    if len(sub_labels) > 2 and any(
-        word in " ".join(sub_labels) and word not in main_domain for word in BRAND_WORDS
+    if len(subdomains) > 2 and any(
+        word not in site for word in mentioned(" ".join(subdomains))
     ):
         result["score"] += 15
         result["reasons"].append(
