@@ -61,7 +61,8 @@ def check_message(text, *, url_checker=None):
     lower = text.lower()
     worst_score = max((r["score"] for r in link_results), default=0)
     if worst_score >= 30:
-        result["score"] += 30 if worst_score >= 60 else 20
+        # A message is never rated lower than the worst link inside it.
+        result["score"] += 60 if worst_score >= 60 else 30
         result["reasons"].append("A link in this message looks risky.")
 
     if has_brand_action_link(links):
@@ -108,7 +109,7 @@ def check_message(text, *, url_checker=None):
 
     for word in CLAIM_WORDS:
         if word in lower:
-            result["score"] += 15
+            result["score"] += 10
             result["reasons"].append(
                 "It offers a free gift, prize or job with no clear sender."
             )

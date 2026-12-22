@@ -21,7 +21,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; letter-spacing: -
 .version { color: var(--accent); font: 13px/1.3 "IBM Plex Mono", Consolas, monospace; align-self: end; margin-bottom: .32em; }
 .page-head p { margin-top: 13px; color: var(--muted); }
 main { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.checks { display: grid; min-width: 0; gap: 18px; }
+.checks, .side { display: grid; min-width: 0; gap: 18px; }
 .panel { min-width: 0; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 12px; border-bottom: 1px solid var(--edge); }
 button, input, textarea, summary { font: inherit; }
@@ -58,7 +58,8 @@ details[open] summary { margin-bottom: 8px; }
 #score { font-size: 3.5rem; line-height: 1; letter-spacing: -.05em; font-weight: 620; font-variant-numeric: tabular-nums; }
 .out-of { color: var(--muted); }
 #band { margin-left: auto; color: var(--risk); }
-[data-band="Low"] { --risk: #b3dbb9; }
+/* Not green: few signs is not the same as safe. */
+[data-band="Low"] { --risk: #c4cbd2; }
 [data-band="Medium"] { --risk: #e2bc77; }
 [data-band="High"] { --risk: #ffa39a; }
 progress { display: block; width: 100%; height: 7px; appearance: none; overflow: hidden; border: 0; border-radius: 3px; background: var(--edge); margin-bottom: 19px; }
@@ -72,6 +73,10 @@ progress::-moz-progress-bar { background: var(--risk); }
 #reasons li { margin-top: 3px; overflow-wrap: anywhere; }
 .advice { border-left: 3px solid var(--risk); padding-left: 13px; }
 .advice p { margin-top: 3px; }
+.advice p + p, .help p + p { margin-top: 8px; color: var(--muted); }
+.help { padding: 18px 24px; border-color: #7d6a45; }
+.help p { margin-top: 6px; }
+.help a { color: var(--accent); text-underline-offset: 3px; }
 .feedback { margin-top: 19px; flex-wrap: wrap; gap: 8px; }
 .feedback span { color: var(--muted); margin-right: 4px; }
 .history { padding-top: 15px; }
@@ -92,9 +97,9 @@ footer a[href]:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .page { padding: 0 16px; }
   main { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .checks { gap: 14px; }
+  .checks, .side { gap: 14px; }
   .page-head { padding: 24px 0 20px; }
-  form, .result, .history { padding: 16px; }
+  form, .result, .history, .help { padding: 16px; }
   .privacy { padding: 11px 16px; }
   .tabs { padding: 0 4px; grid-template-columns: .75fr .88fr 1.35fr 1.02fr; }
   .tabs button { font-size: .88rem; }

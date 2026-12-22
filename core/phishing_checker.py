@@ -86,7 +86,7 @@ BRAND_PATTERNS = {
     word: re.compile(rf"(?<![a-z]){word}(?:{BRAND_ENDINGS}|s?(?![a-z]))")
     for word in ("apple", "axis", "ola", "uber")
 }
-for word in ("angelone", "groww", "jio"):
+for word in ("angelone", "gpay", "groww", "insta", "jio"):
     BRAND_PATTERNS[word] = re.compile(rf"(?<![a-z]){word}(?:{BRAND_ENDINGS}|(?![a-z]))")
 BRAND_PATTERNS["sbi"] = re.compile(r"(?<![a-z])sbi|sbi(?![a-z])")
 BRAND_PATTERNS["bank"] = re.compile(r"(?<![a-z])(?:net)?bank(?!rupt)|bank(?![a-z])")
@@ -423,7 +423,8 @@ URGENCY = word_pattern(
         "claim prize",
     ]
 )
-PRESSURE = word_pattern(PRESSURE_WORDS)
+# In a chat, prize and won are news, not pressure.
+PRESSURE = word_pattern([w for w in PRESSURE_WORDS if w not in ("prize", "won")])
 INDIAN_TERMS = ("kyc", "pan", "aadhaar", "aadhar", "upi", "otp")
 # Short words that also sit inside longer ones, such as company, occupied and wonder.
 WHOLE_WORDS = (*INDIAN_TERMS, "won")
@@ -438,7 +439,7 @@ COMBO_SECRETS = {"otp", "password", "pin", "upi pin", "pan", "aadhaar", "aadhar"
 SECRET = word_pattern(sorted(CREDENTIALS | COMBO_SECRETS, key=len, reverse=True))
 REQUEST_VERB = re.compile(
     r"\b(?:(never|do not|don't|don't ever|do not ever)\s+)?"
-    r"(?:enter|send|share|provide|type|give|submit|needs?|reply with|tell|asks? for|what is|what's)\b",
+    r"(?:enter|send|share|provide|type|give|submit|confirm|fill|needs?|reply with|tell|asks? for|what is|what's)\b",
     re.IGNORECASE,
 )
 CONTACT_NUMBER = re.compile(r"(?<!\d)\+?\d(?:[ -]?\d){7,14}(?!\d)")
@@ -503,7 +504,7 @@ def requested_secrets(text):
                 if (
                     not verb[1]
                     and not re.match(r"\s+only\b", after)
-                    and re.fullmatch(r"(?:[\s-]+\w+){0,5}\s*", before[verb.end() :])
+                    and re.fullmatch(r"(?:[\s-]+\w+){0,8}\s*", before[verb.end() :])
                 ):
                     asked.add(term[0])
             if re.match(r"\s+(?:(?:is|are)\s+)?(?:required|needed|requested)\b", after):
@@ -577,7 +578,7 @@ DIGIT_SWAPS = {"l": "1", "o": "0", "s": "5", "i": "1", "e": "3", "a": "4"}
 # Too short or too common to guess a typo from: cola, band, tank.
 NO_TYPO_CHECK = {"ola", "bank"}
 # Real names that are a small edit away from a listed brand.
-REAL_NAMES = {"amazing", "axios", "kodak", "kotaku"}
+REAL_NAMES = {"amazing", "axios", "insta360", "kodak", "kotaku"}
 
 
 def is_close_to_brand(label, brand_list=None):
@@ -716,7 +717,11 @@ def check_url(url):
     elif any(fake in host for fake in MISSPELLINGS):
         result["score"] += 30
         result["reasons"].append("Domain looks like a misspelled brand name.")
-    elif is_close_to_brand(label):
+    elif is_close_to_brand(label) or (
+        # netfiix-billing.com copies the brand in one part of its name
+        "-" in label
+        and any(len(part) > 5 and is_close_to_brand(part) for part in label.split("-"))
+    ):
         result["score"] += 30
         result["reasons"].append("Domain is a close typo of a real brand name.")
     else:

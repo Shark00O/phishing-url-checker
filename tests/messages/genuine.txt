@@ -6,7 +6,7 @@ otp|VM-HDFCBK-T|123456 is SECRET OTP for txn of INR 2,499.00 on HDFC Bank card X
 otp|JD-GOOGLE-S|G-123456 is your Google verification code.
 otp|VM-AADHAR-G|Your Aadhaar OTP is 123456 for eKYC. Valid for 10 mins. Do not share. - UIDAI
 utility|VK-HESCOM-S|Dear Consumer, HESCOM bill for RR No 123456 dated 05-12-26 is Rs 1240. Due date 20-12-26. Pay at https://www.hescom.karnataka.gov.in or any Karnataka One centre.
-utility|VK-HESCOM-S|Dear consumer, power supply will be interrupted on 14-12-26 from 10 AM to 4 PM in Vidyanagar, Hubballi due to maintenance work. Sorry for the inconvenience. For help call 1912 - HESCOM
+utility|VK-HESCOM-S|Dear consumer, power supply will be interrupted on 14-12-26 from 10 AM to 4 PM in your area due to maintenance work. Sorry for the inconvenience. For help call 1912 - HESCOM
 delivery|AD-AMAZON-S|Your Amazon package will be delivered today by 8 PM. Share OTP 123456 with the delivery agent. Track: https://amzn.in/d/abcd123
 delivery|VM-FLPKRT-S|Flipkart: Your order for boAt Airdopes is out for delivery. OTP 4821 to be shared with the delivery partner.
 delivery|JM-BLUDRT-S|Your Blue Dart shipment 12345678901 could not be delivered today as the premises were closed. We will try again tomorrow. Track at https://www.bluedart.com/tracking
@@ -121,3 +121,188 @@ delivery|9876543210|Swiggy delivery, address is incomplete, please send location
 insurance|VM-HDFCLI-S|Your HDFC Life premium is overdue and the policy will lapse. Pay at https://www.hdfclife.com or call 18600000000
 bank|VM-KOTAKB-T|Your Kotak Bank debit card has been blocked after 3 wrong PIN attempts. Set a new PIN in the Kotak app
 bank|AD-PNBSMS-S|Your KYC is due. Visit any PNB branch with your documents to avoid restrictions in your account
+bank|JD-KBLBNK-S|Dear Customer, Rs 1,200 credited to your a/c XX9012 by NEFT from ABC Pvt Ltd on 22-12-26. Avl bal Rs 18,430.55. - Karnataka Bank
+otp|VM-DIGLKR-G|OTP for login to DigiLocker is 482913. Valid for 10 minutes. Do not share. -DigiLocker
+ride|JD-OLACAB-S|Your Ola ride with Manjunath KA25C1234 arrives in 3 min. Share OTP 4512 with driver.
+ride|JD-RAPIDO-S|Rapido: Your captain is here. Tell PIN 2291 to start the ride.
+utility|VK-HESCOM-S|HESCOM: Your bill payment of Rs 1,050 is received. Receipt no 88123. Thank you.
+telecom|VI-VICARE-S|Your Vodafone Idea SIM swap request is received. If you did not request it, SMS NOSIM to 199
+college|9876543210|Reminder: hostel mess fee last date is tomorrow. Pay to warden or UPI to hostel account. Late fee Rs 50
+family|9876543210|Maa, paise mil gaye. Fees bhar di. Ghar Saturday ko aaunga
+chat|9876543210|Happy birthday! Party at 7 pm at my home. Don't bring gift
+chat|9876543210|Bro send me the assignment pdf. Sir said last date is today
+health|9876543210|Doctor: your reports are ready. Collect from the lab counter after 5 pm or download from our website
+notice|9876543210|Gram Panchayat notice: water supply will be stopped on Monday for tank cleaning
+work|9876543210|Team, the client meeting is moved to Friday. Please update the account sheet before that
+govt|VM-PSPORT-G|Your passport has been dispatched via Speed Post EK987654321IN. Track on www.indiapost.gov.in
+bank|AD-CANBNK-S|Welcome to Canara Bank. Your a/c is opened. Download the ai1 app from Play Store and set your PIN.
+telecom|AE-AIRTEL-S|Airtel: You have used 80% data. Dial *121# for offers
+finance|JD-ZERODH-S|KYC done successfully for your Zerodha account. You can start investing from tomorrow.
+bank|AX-SBIBNK-S|Your loan application no 12345 is under process. Our branch will contact you. - SBI
+upi|JD-PHONPE-S|PhonePe: Rs 45 paid to Corner Tea Stall. UPI Ref 612345678901
+event|9876543210|Dear members, blood donation camp at Town Hall this Sunday. Contact Secretary 9123456780
+promo|JD-GOLDSH-P|Flat 30% off on gold making charges this Dhanteras. Visit our store. T&C
+hindi|9876543210|क्या तुमने बिजली का बिल भर दिया? आज आखिरी तारीख है
+hindi|9876543210|पापा, कॉलेज की फीस के लिए 5000 रुपये चाहिए। शाम को बात करते हैं
+chat|9876543210|Aaj office se late aaunga, khana bana ke rakhna
+otp|JD-UDEMYY-S|Your Udemy verification code is 775201. It expires in 15 minutes.
+travel|JD-INDIGO-S|IndiGo: PNR ABC123, BLR-HBX on 24 Dec 06:10. Web check-in at https://www.goindigo.in
+govt|VM-ECISVE-G|Election Commission: check your name in the voter list at https://voters.eci.gov.in
+college|9876543210|Congratulations Ravi, you are selected for the hackathon finals. Report at 9 am
+society|9876543210|Maintenance of Rs 1500 for December is pending. Please pay to the society account. - Secretary
+chat|9876543210|Lost my ID card near the library. If found please call 9123456780
+college|9876543210|To get your hall ticket, pay the exam fee of Rs 900 before Friday
+college|9876543210|I sent you the bus pass form. Pay the fees at the counter
+sports|9876543210|Registration for the cricket tournament: entry fee 500, first prize 10000. Call 9123456780
+college|9876543210|Hackathon registration fee is 200 per team. Winners get cash prizes. Register on https://unstop.com/hackathon
+college|9876543210|Job fair at Town Hall on Sunday. Entry free. Bring your resume
+event|9876543210|Old coin collection exhibition at the museum, entry Rs 20
+chat|9876543210|Jio tower work is going on near our house, rent is cheap here, around 6000
+chat|9876543210|Nice to meet you yesterday at the trade fair
+college|9876543210|Login with your college ID on https://portal.vtu.ac.in to see your results
+event|9876543210|Sir, please confirm your presence for the workshop here: https://forms.gle/abcDEF123
+rent|9876543210|Pay the token amount to book the flat and visit on Sunday
+school|9876543210|Bonus class on Sunday. Pay the tuition fees also
+sports|9876543210|Rahul has won the match! Pay the turf charges, 200 each
+chat|9876543210|I have sent you 500, please check. Also pay the parking charges
+college|9876543210|Earn a certificate! Registration 100 only for the Python workshop
+course|9876543210|Job oriented course in Dharwad, registration fee 500. Contact 9123456780
+course|9876543210|Training program fee is 2000. Bring your own laptop
+govt|VM-KPSCBL-G|KPSC recruitment 2026: registration fee Rs 600. Apply at https://kpsc.kar.nic.in
+college|9876543210|Old notes of physics are available for Rs 100, message me
+chat|9876543210|Water connection cut due to leakage, call the plumber 9123456780
+utility|VK-HESCOM-S|Meter reading will be taken tomorrow. Contact the line man 9123456780 if the gate is locked
+school|9876543210|Your son has been admitted to class 8. Pay the fees of Rs 5000 by Monday
+promo|JD-AIRTEL-P|Pay Rs 299 and get Rs 500 worth of vouchers on the Airtel Thanks app
+work|9876543210|Please verify the account sheet and fill the missing entries
+chat|9876543210|He is a new friend from my trading class
+work|9876543210|Client has approved the amount. We will get the money after GST invoice. Pay the courier charges now
+creator|9876543210|My reel got a copyright claim because of the song. I will change the audio
+hindi|9876543210|दुकान का किराया और बिजली बिल मैंने जमा कर दिया
+hindi|9876543210|पुराना फोन बेच दिया, 4000 रुपये मिले
+family|9876543210|Tumhare bhai ko police station se passport verification ke liye call aaya hai
+bank|JD-BAJAJF-S|Your EMI of Rs 2,150 for Bajaj Finserv loan is paid. Thank you
+chat|9876543210|Amma, gas cylinder ivattu barutte
+college|9876543210|Exam postponed to 5 January. Check the VTU circular on https://vtu.ac.in
+delivery|JD-BLNKIT-S|Blinkit: your order is packed. Delivery partner Ramesh will call you from 08000000000
+bank|AD-CANBNK-S|Dear customer, your SB a/c 1234 is debited Rs 590 towards annual debit card charges. -Canara Bank
+chat|9876543210|Bhaiya 2 litre doodh extra dena kal, paise sham ko dunga
+shop|9876543210|Our shop is closed tomorrow for Amavasya. Open from Monday 10 am
+insurance|9876543210|Namaste, your LIC premium receipt is attached. Next due in March. Agent Rao 9123456780
+family|9876543210|Can you pay the electricity bill today? Last date. Account ID 1234567890
+govt|9876543210|Aadhaar update camp at the post office on 24 Dec. Bring original documents. Free for children
+school|9876543210|Government school admission starts 1 January. Apply at the school office with Aadhaar and photo
+delivery|VM-SWIGGY-S|Your Swiggy Instamart order is delayed by 10 minutes. Sorry for the trouble
+govt|VM-PSPORT-G|Passport appointment on 28 Dec 10:45 at PSK Hubballi. Carry originals. https://www.passportindia.gov.in
+notice|9876543210|Water tanker will come at 4 pm. Please keep the gate open
+bank|JD-PHONPE-S|Your UPI ID is active on the new phone. If this was not you, call your bank.
+travel|JD-BUSTKT-S|Ticket booked! Bus KA-25-F-3456, seat 14, 10:30 pm from Hosur. Driver 9123456780
+insurance|VM-HDFCLI-S|HDFC Life: your policy document is sent to your email. For help write to service@hdfclife.com
+ad|9876543210|Meri scooty bech raha hu, 2019 model, 45000 final. Call 9123456780
+job|9876543210|We are hiring for our bakery: 2 helpers, salary 12000, food free. Visit the shop
+job|9876543210|Dear applicants, offer letters will be given on Saturday. Bring two photos and Aadhaar copy. HR team
+bank|9876543210|Loan mela at Canara Bank, main branch on 26 Dec. Documents: Aadhaar, PAN, salary slip
+police|9876543210|Police notice: parking not allowed on Station Road from 6 pm to 9 pm during the procession
+court|9876543210|Court hearing is on 4 January at 11 am. Lawyer says bring the original papers
+hindi|9876543210|कल दोपहर को पार्सल आएगा, ले लेना
+hindi|9876543210|बेटा पहुँच गए क्या? फोन करना
+travel|VM-RAILWY-G|आपकी ट्रेन 17301 आज 25 मिनट देरी से चल रही है
+bank|AX-SBIBNK-S|Rs 2,000 cash withdrawn from ATM on 22-12-26. Bal Rs 6,120. Not you? Call 18001234 -SBI
+promo|VM-ZOMATO-P|Your Zomato Gold expires on 25 Dec. Renew in the app to keep free delivery
+health|9876543210|Free eye check-up camp on Sunday at the club. Register by calling 08360000000
+bank|JD-NSDLDP-S|Dividend of Rs 120 from ITC credited to your bank account. - NSDL
+utility|VK-BESCOM-S|Your complaint 88213 is resolved. Rate our service in the BESCOM Mithra app
+chat|9876543210|Guys transfer 350 each for the trip, my UPI is in the group info
+bank|VM-KOTAKB-T|Your card ending 4421 was declined at Reliance Smart due to wrong PIN. Try again or use UPI. - Kotak
+promo|9876543210|New year offer: 1 year gym membership 6000, personal trainer free. Call 9123456780
+work|9876543210|Please send the signed agreement and PAN copy to the office before the meeting
+bank|AX-SBIBNK-S|Dear SBI User, your A/c X4321-credited by Rs.3500 on 21Dec26 transfer from SURESH K Ref No 635512345678 -SBI
+bank|VM-HDFCBK-S|HDFC Bank: Rs 12,500.00 credited to a/c XXXXXX4321 on 21-12-26 by a/c linked to VPA suresh@ybl (UPI Ref No 635512345678).
+bank|AX-AXISBK-S|Alert! Your Axis Bank Credit Card payment of INR 5,430 is overdue. Pay by 23-12-26 to avoid late fee. Ignore if paid
+bank|JD-BOBSMS-S|Your a/c no. XX4321 will be charged Rs 118 as minimum balance is not maintained. -BOB
+otp|JD-ICICIT-T|Never share OTP. 557812 is the OTP to add beneficiary SURESH on ICICI Bank iMobile
+bank|VM-HDFCBK-S|Rs 199 auto-pay for Netflix is scheduled on 24-12-26. To cancel, open your bank app. -HDFC Bank
+bank|AD-CANBNK-S|Your debit card request is approved. Card will reach you in 7 working days. Track: https://www.indiapost.gov.in. -Canara Bank
+bank|JD-LICHFL-S|Loan a/c 99887766: interest certificate for FY 2025-26 is sent to your email -LIC HFL
+otp|JD-PRACTO-S|Use OTP 3391 to verify your mobile number on Practo. Valid for 5 min
+otp|JD-UBERIN-S|Your Uber code is 7714. Never share this code.
+delivery|JD-MEESHO-S|Meesho: return pickup is scheduled for tomorrow. Keep the product ready with tags
+delivery|JD-EKARTL-S|Ekart: Delivery attempted, you were not available. We will try again tomorrow.
+refund|AD-AMAZON-S|Amazon: Refund of Rs 799 for your return is credited to your Amazon Pay balance
+telecom|JK-JIOINF-S|Jio: Plan expires on 24-Dec. Recharge with Rs 349 for 28 days to continue services. Dial 1991
+telecom|BX-BSNLFB-S|BSNL: FTTH bill of Rs 588 for Dec is generated. Pay before 05-01 to avoid disconnection. https://portal.bsnl.in
+family|9876543210|Beta doctor ne kaha hai dawai time pe lena. Shaam ko phone karna
+family|9876543210|Bhai gaadi ka insurance expire ho raha hai kal, renew karwa lena
+family|9876543210|Didi ki shaadi ka card bhej raha hu, sab log aana zaroor
+chat|9876543210|Please call me back when free, it's urgent. -Ravi 9123456780
+family|9876543210|Mama ne 2000 bheje hain, mil gaye kya?
+chat|9876543210|Sending you 3 photos from the trip, check WhatsApp
+chat|9876543210|Reached office. Will transfer the rent tonight
+chat|9876543210|Kal ka paper bahut easy tha, sab likh diya
+chat|9876543210|Yaar mera phone hang ho raha hai, reset karu kya?
+chat|9876543210|Dinner at 8? I'll book the table
+ad|9876543210|Tuition for 10th standard maths and science. Fee 800 per month. Contact 9123456780
+ad|9876543210|Plot for sale near Airport road, 30x40, 18 lakhs. Call owner 9123456780
+ad|9876543210|Caterers: book now for wedding season. 10% discount. 9123456780
+society|9876543210|Apartment water bill is not paid for 2 months. Please pay Rs 640 to the watchman or call secretary 9123456780
+health|9876543210|Blood sugar test free at our lab this week. Walk in between 8 and 11 am. 08360000000
+school|9876543210|School van fees for January is Rs 900. Please pay the driver by 5th
+school|9876543210|PTA meeting on Saturday 10 am. Attendance is compulsory. Principal
+temple|9876543210|Temple annadana on Sunday. Donations can be given at the office or UPI to temple account. Contact 9123456780
+lost|9876543210|Lost: brown wallet near bus stand with Aadhaar and licence. Reward for finder. Call 9123456780
+job|9876543210|Driver wanted for school bus. Salary 14000. Licence must. Call 9123456780
+course|9876543210|Computer course admissions open: Tally, Python. Free demo class. Register at the institute or call 9123456780
+chat|9876543210|Chit fund meeting tonight at 8. Bring this month amount 5000
+govt|VM-KARFCS-G|Dear Citizen, your ration for December is available at FPS 1234. Collect before 31 Dec. -Food Dept, Karnataka
+govt|VM-ECISVE-G|Voter list revision: BLO will visit your house on 23 Dec. Keep Aadhaar and old voter card ready
+govt|VM-HDMCGV-G|Property tax for 2026-27 is due. Pay online at https://hdmc.mrc.gov.in. 5% rebate till 30 April
+govt|VM-KSNDMC-G|Cyclone alert: heavy rain expected in coastal Karnataka for next 48 hours. Avoid travel. -KSNDMC
+promo|VM-FLPKRT-P|Your Flipkart SuperCoins 120 are expiring on 31 Dec. Use them on the Flipkart app
+telecom|JD-NETFLX-S|Netflix: Your plan renews on 28 Dec. Manage it at netflix.com/account
+promo|JD-JEWELS-P|Happy Diwali from all of us. Visit our showroom for 0% making charges
+promo|VM-ZOMATO-P|Zomato: 50% OFF up to Rs 100. Use code YUM50. Order now https://zoma.to/abc
+bank|VM-HDFCBK-S|Update! INR 1,500.00 deposited in HDFC Bank A/c XX1234 on 21-DEC-26 for UPI. Avl bal INR 22,310.40
+bank|AX-SBIBNK-S|Your SBI Debit Card XX1234 is used for Rs 640 at INDIAN OIL on 21-12-26. Not you? Call 1800000009
+bank|JD-ICICIT-S|Dear Customer, your cheque 000123 for Rs 10,000 is cleared from Acct XX123 on 21-Dec-26
+bank|AD-PNBSMS-S|Dear customer, for your safety PNB never asks for card details, PIN or OTP. Report fraud at 1930
+bank|VM-KOTAKB-S|Your credit card limit is increased to Rs 1,20,000 with effect from 21-12-26. -Kotak Bank
+otp|JD-FLPKRT-S|774201 is your OTP to log in to Flipkart. Do not share it
+otp|VM-UIDAIG-G|OTP for Aadhaar update is 662190. Valid for 10 minutes. UIDAI never calls for OTP
+otp|JD-INDANE-S|Your cylinder delivery code is 5521. Give it to the delivery person only after you get the cylinder
+telecom|VI-VICARE-S|Hi! Your Vi bill of Rs 402 is due on 25-Dec. Pay on the Vi app to avoid late payment charge
+telecom|AE-AIRTEL-S|Your Airtel eSIM request is received. If you did not make it, call 121 at once
+delivery|JD-DLHVRY-S|Delhivery: we could not reach you. Next attempt is tomorrow. Reschedule at https://www.delhivery.com/track
+delivery|9876543210|Bhaiya Amazon delivery, gate pe hu, neeche aa jao
+delivery|JD-BGBSKT-S|bigbasket: 2 items are out of stock. Refund of Rs 84 is added to your wallet
+govt|VM-VAAHAN-G|Insurance of vehicle KA25AB1234 expires on 02-01-27. Renew it before driving. Ignore if done
+govt|VM-NVSPIN-G|Your voter card application is accepted. Track it on https://voters.eci.gov.in
+govt|VM-ESSVEE-G|Seva Sindhu: your income certificate is ready. Download from https://sevasindhu.karnataka.gov.in
+govt|VM-KPTCLH-S|HESCOM: supply will be off on 23-12-26 from 10 am to 5 pm in your area for line work
+chat|9876543210|Mummy ko bolo aaj khana mat banana, bahar se la raha hu
+chat|9876543210|Bro I am stuck in traffic, start the match without me
+chat|9876543210|Send me your updated resume, my manager is asking
+chat|9876543210|I lost my charger, can I use yours tonight?
+chat|9876543210|Congratulations on your new job! Party kab hai?
+chat|9876543210|Please pay the milk bill, I left 700 on the table
+chat|9876543210|Don't forget to renew the library book, last date is tomorrow
+chat|9876543210|My number is changed, save this one. Old number is with my brother now
+chat|9876543210|Beta 3000 bhej diye hain, hostel fees bhar dena
+hindi|9876543210|भाई कल का किराया दे देना, 6000 रुपये
+hindi|9876543210|नानी को अस्पताल से छुट्टी मिल गई है, कल मिलने चलेंगे
+hindi|9876543210|दवाई ले आना, पर्ची टेबल पर है
+kannada|9876543210|ಅಮ್ಮ, ನಾನು ಊಟ ಮಾಡಿದೆ. ನಾಳೆ ಬರುತ್ತೇನೆ
+ad|9876543210|2BHK for rent near bus stand, 9500 per month, deposit 50000. Family only. Call 9123456780
+ad|9876543210|Bike service offer: full service at Rs 499 this week. Near Old Bus Stand. 9123456780
+ad|9876543210|Fresh mangoes from Ratnagiri, 600 per dozen. Order on WhatsApp 9123456780
+ad|9876543210|Car driving classes, 21 days, licence help also. Fees 5000. Contact 9123456780
+school|9876543210|Dear parents, unit test marks are updated on the school app. Please check and sign the diary
+school|9876543210|Annual day practice from Monday. Send your child in white dress. Class teacher
+college|9876543210|Seminar on cyber safety tomorrow at 11 am. Police inspector is the chief guest. All must join
+college|9876543210|Library dues must be cleared before 30 December to get the hall ticket
+work|9876543210|Kindly share the updated price list and confirm the order by evening
+work|9876543210|Salary is credited. Please check and tell me if there is any mistake
+society|9876543210|Lift is not working in B block. Technician will come by 4 pm
+event|9876543210|Marriage reception on 26 December at 7 pm, the town hall. You are invited with family
+health|9876543210|Your eye test report is normal. Next check after one year. Collect the glasses on Friday
+promo|JD-LENSKT-P|Buy 1 Get 1 free on eyeglasses this weekend. Visit a Lenskart store or https://www.lenskart.com
+promo|VM-REDBUS-P|Flat Rs 200 OFF on your next bus trip. Use code TRIP200 on the redBus app

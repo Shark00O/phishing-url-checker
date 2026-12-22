@@ -169,11 +169,11 @@ def check_phone(number, message, *, url_checker=None):
         result["score"] += 20
         result["reasons"].append("It uses a short link, so the real site is hidden.")
 
-    for link_result in link_results:
-        if link_result["score"] >= 30:
-            result["score"] += 20
-            result["reasons"].append("A link in the message looks risky.")
-            break
+    worst_score = max((r["score"] for r in link_results), default=0)
+    if worst_score >= 30:
+        # An SMS is never rated lower than the worst link inside it.
+        result["score"] += 60 if worst_score >= 60 else 30
+        result["reasons"].append("A link in the message looks risky.")
 
     if has_brand_action_link(links):
         result["score"] += 25
@@ -186,7 +186,7 @@ def check_phone(number, message, *, url_checker=None):
         # Nobody can call a sender ID back, so a real one may give an office landline.
         office = kind == "short" and re.fullmatch(r"0\d{10}", other)
         if comparison_number(other) != sender_digits and not office:
-            result["score"] += 20
+            result["score"] += 15
             result["reasons"].append("It asks you to call a different number.")
             break
 
@@ -227,9 +227,10 @@ def check_phone(number, message, *, url_checker=None):
         result["score"] += 15
         result["reasons"].append("Link is hidden behind plain words.")
 
-    risky_link = short_link or any(r["score"] >= 30 for r in link_results)
-    risky = any(r["score"] >= 30 for r in link_results)
-    add_scam_scripts(result, message, links, risky)
+    risky_link = short_link or worst_score >= 30
+    # Indian operators deliver VM-HDFCBK-S only for registered senders.
+    registered = bool(re.fullmatch(r"[A-Za-z]{2}-[A-Za-z0-9]{3,9}-[STGstg]", number))
+    add_scam_scripts(result, message, links, worst_score >= 30, known_sender=registered)
     add_text_combos(
         result,
         message,

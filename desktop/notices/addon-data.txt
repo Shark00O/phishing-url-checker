@@ -3,7 +3,8 @@ José María Gómez Hidalgo. Source and dataset license:
 https://doi.org/10.24432/C5CC84
 https://creativecommons.org/licenses/by/4.0/
 The training script normalizes text, removes duplicates and conflicting labels,
-and adds fictional training examples. The package contains the fitted model.
+and adds fictional training examples. The source repository contains the fitted model.
+The packaged app does not use it.
 
 The source for the bundled phone indicators is Oros42/phone-blacklist, under
 the Unlicense. Only distinct international-format entries labeled spam or scam

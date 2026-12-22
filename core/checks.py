@@ -3,12 +3,13 @@
 import os
 import re
 import threading
+import time
 from pathlib import Path
 
 from .domain_check import age_days, assess_url
 from .email_auth import auth_evidence, mail_fields, mismatches, policies
 from .email_checker import check_email
-from .feed_check import SIX_HOURS, FeedCache, expand_short_url
+from .feed_check import FeedCache, expand_short_url
 from .message_checker import check_message
 from .message_model import load_model, message_evidence
 from .phishing_checker import get_band
@@ -20,6 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Enough for any real email. More would let one request tie up the server.
 MAX_LINKS = 100
+# Online lookups can be slow, so each check gets a few seconds and only some run at once.
+LOOKUP_SECONDS = 8
+LOOKUPS_AT_ONCE = 8
+# How often to see whether the feed is due, so a failed download is retried soon.
+FEED_CHECK_SECONDS = 1800
 
 
 def storable(value):
@@ -59,6 +65,7 @@ class Checker:
             else None
         )
         self.stop = threading.Event()
+        self.lookups = threading.BoundedSemaphore(LOOKUPS_AT_ONCE)
 
     def start(self):
         if not self.online:
@@ -67,12 +74,21 @@ class Checker:
         def refresh():
             while not self.stop.is_set():
                 self.cache.refresh(self.data / "urlhaus.txt")
-                if self.stop.wait(SIX_HOURS):
-                    break
+                self.stop.wait(FEED_CHECK_SECONDS)
 
         threading.Thread(target=refresh, daemon=True, name="feed-refresh").start()
 
     def check(self, kind, fields):
+        # When every slot is taken the check still runs, using the text and saved feeds.
+        live = self.online and self.lookups.acquire(blocking=False)
+        try:
+            return self._check(kind, fields, live)
+        finally:
+            if live:
+                self.lookups.release()
+
+    def _check(self, kind, fields, live):
+        deadline = time.monotonic() + LOOKUP_SECONDS
         fields = {key: storable(value) for key, value in fields.items()}
         checked = {}
         skipped = []
@@ -82,12 +98,17 @@ class Checker:
                 if len(checked) >= MAX_LINKS:
                     skipped.append(value)
                     return {"score": 0, "reasons": [], "info": []}
-                live = self.online and len(checked) < 4 and len(value) <= 8192
+                look_up = (
+                    live
+                    and len(checked) < 4
+                    and len(value) <= 8192
+                    and time.monotonic() < deadline
+                )
                 r = assess_url(
                     value,
                     self.cache,
-                    age_days if live else lambda _: None,
-                    expand_short_url if live else lambda _: None,
+                    age_days if look_up else lambda _: None,
+                    expand_short_url if look_up else lambda _: None,
                 )
                 checked[value] = r
             return checked[value]
@@ -116,9 +137,7 @@ class Checker:
             if r["is_valid"]:
                 r["sender"] = values["sender"]
                 domain = values["sender"].rsplit("@", 1)[-1].strip().lower().rstrip(".")
-                auth_evidence(
-                    r, domain, raw, policies if self.online else lambda *a: None
-                )
+                auth_evidence(r, domain, raw, policies if live else lambda *a: None)
                 info.extend(details)
         elif kind == "phone":
             number = fields.get("number", "")

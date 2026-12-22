@@ -72,8 +72,8 @@ def test_apk_sms_counts_once_and_chat_ignores_a_text_file(tmp_path):
     r = checker.check(
         "phone", {"number": "56767", "message": "See https://example.test/demo.apk"}
     )
-    # 20 for the risky link and 25 for the app download, each once.
-    assert r["score"] == 45
+    # 30 for the risky link and 25 for the app download, each once.
+    assert r["score"] == 55
     assert r["reasons"] == ["A link in the message looks risky.", "APK download link"]
     r = checker.check("message", {"text": "See https://example.test/demo.apk.txt"})
     assert "APK download link" not in r["reasons"]

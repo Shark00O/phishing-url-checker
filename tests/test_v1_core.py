@@ -87,11 +87,11 @@ def test_message_scores_the_worst_link_in_either_order():
     high = "http://192.0.2.8/report.exe"
     assert check_url(medium)["band"] == "Medium"
     assert check_url(high)["band"] == "High"
-    assert check_message(medium)["score"] == 20
-    assert check_message(high)["score"] == 30
+    assert check_message(medium)["band"] == "Medium"
+    assert check_message(high)["band"] == "High"
     for text in (medium + " " + high, high + " " + medium):
         r = check_message(text)
-        assert r["score"] == 45  # 30 for the worst link and 15 for two links
+        assert r["score"] == 75  # 60 for the worst link and 15 for two links
         assert r["reasons"].count("A link in this message looks risky.") == 1
 
 

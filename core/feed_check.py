@@ -144,10 +144,13 @@ def expand_short_url(url):
     """Read Location only on known shorteners. Stop before contacting the destination."""
     if "://" not in url:
         url = "https://" + url.lstrip("/")
+    start = time.monotonic()
     try:
         with requests.Session() as session:
             session.trust_env = False
             for _ in range(5):
+                if time.monotonic() - start > 6:
+                    return None
                 parts = urlsplit(url)
                 if (
                     parts.scheme not in {"https", "http"}

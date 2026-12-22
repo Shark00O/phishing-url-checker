@@ -241,7 +241,7 @@ def check_email(
         or any(r["score"] >= 30 for r in link_results)
     )
     risky = any(r["score"] >= 30 for r in link_results)
-    add_scam_scripts(result, display_name + " " + combined, links, risky)
+    add_scam_scripts(result, display_name + " " + combined, links, risky, sender_main)
     add_text_combos(
         result, combined, asked, risky_link, bool(links or CONTACT_NUMBER.search(body))
     )

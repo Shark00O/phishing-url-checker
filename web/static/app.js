@@ -35,6 +35,7 @@ function renderResult() {
   byId("reasons").hidden = !result.reasons.length;
   byId("reasons").replaceChildren(...result.reasons.map((reason) => makeText("li", reason)));
   byId("advice").textContent = advice[result.band];
+  byId("advice-hi").textContent = settings.advice_hi[result.band];
   const info = result.info || [];
   byId("lookup-details").hidden = !info.length;
   byId("info").replaceChildren(...info.map((line) => makeText("li", line)));
@@ -286,10 +287,9 @@ for (const link of feedbackLinks) {
   let url;
   try {
     url = new URL(configured);
-  } catch {
-    continue;
-  }
-  if (url.protocol !== "https:" || !url.hostname) continue;
+  } catch { /* not set yet */ }
+  link.hidden = !url || url.protocol !== "https:" || !url.hostname;
+  if (link.hidden) continue;
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";

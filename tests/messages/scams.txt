@@ -79,3 +79,118 @@ giftcard|9876543210|Are you free? Pick up Google Play cards worth 10k for a clie
 otp|9876543210|Main SBI head office se bol raha hoon. Card verify karne ke liye 16 digit number aur CVV bataiye
 otp|9876543210|ग्राहक ध्यान दें, आपका खाता ब्लॉक हो रहा है। केवाईसी के लिए 9123456780 पर कॉल करें और पिन बताएं
 army|9876543210|Fauji hu, transfer ho gaya hai isliye bike sasti bech raha hu, 2000 advance paytm karo gate pass ke liye
+kyc|9876543210|Dear user, your Jio number will be deactivated today due to pending Aadhaar verification. Contact customer executive 9123456780
+kyc|9876543210|SBI ALERT: Your YONO has expired. Kindly renew by PAN update https://yonosbi-renew.online
+bonus|9876543210|Respected sir/madam your LIC policy bonus of Rs 85,000 is ready to credit. Pay GST 4,500 to release. Contact 9123456780
+gift|9876543210|Hello dear, I am from UK. I sent you gift box with gold and iPhone. Delhi airport customs officer will call you, pay 35000 clearance fee
+social|9876543210|We noticed unusual login in your Instagram. Confirm your password here insta-verify-help.com
+billing|9876543210|Final notice: Your Netflix payment was declined. Update card details at netfIix-billing.com within 24 hours
+otp|9876543210|Aapka ATM card expire ho gaya hai. Naya card chalu karne ke liye 16 ank ka number aur PIN bataye
+job|9876543210|Earn 50k per month from home by packing pencils. Registration 650 only. Call 9123456780
+job|9876543210|You are shortlisted for Indigo airport ground staff. Salary 28000. Pay 1550 for uniform and medical. HR Neha 9123456780
+wrongpay|9876543210|Beta main Sharma uncle, tumhare papa ne bola tumhe 10000 bhejne. Check karo message aya? galti se 20000 chala gaya, 10000 wapas karo
+invest|9876543210|Crypto mining app: deposit 1000 and withdraw 2500 in 2 hours. 100% trusted. Telegram @minerpro
+upi|9876543210|Your Google Pay account got a scratch card of 1999. Tap to pay and collect it in your bank https://gpay-scratch.win
+custody|9876543210|Dear Parent, your son is in police custody with friends in a serious case. Send 50,000 immediately to release him. Inspector Vikram 9123456780
+apk|9876543210|Ration card e-KYC last date aaj hai. Is app se kare RationKYC.apk nahi to naam kat jayega
+electricity|9876543210|HESCOM final reminder, RR number arrears. To avoid disconnection at 9 pm call Assistant Engineer 9123456780
+challan|9876543210|Traffic police: KA63 challan 1500 unpaid, court case will be filed. Pay now https://parivahan-echallan.in.net
+newnumber|9876543210|मैं आपका रिश्तेदार बोल रहा हूँ, नया नंबर है। अस्पताल में हूँ, 15000 रुपये तुरंत गूगल पे करो
+otp|9876543210|आपके क्रेडिट कार्ड की लिमिट बढ़ाने के लिए कार्ड नंबर और सीवीवी बताएं
+order|9876543210|Your Amazon order 405-12 of iPhone 15 Rs 79,900 is confirmed. To cancel call customer care 9123456780
+social|9876543210|Telegram premium free for 1 year! Login with your number: telegram-gift.top
+apk|9876543210|Ayushman card holders get Rs 5 lakh. Download AyushmanBharat.apk and fill bank details
+coin|9876543210|This is RBI officer. Old 5 rupee coin with Vaishno Devi will give you 10 lakh. WhatsApp photo and pay registration 999
+army|9876543210|Flat for rent in Bengaluru, I am army officer posted in J&K. Pay refundable token 5000 to visit, scan QR
+otp|9876543210|Credit card annual charge Rs 4,999 will be deducted. To stop it share OTP received on your phone
+friend|9876543210|Is this Bhabhi ji's number? Sorry wrong number. You seem nice. I trade gold, made 3 lakh last week, I can teach you
+social|9876543210|Vote for my daughter in the dance contest, just login here with your phone number http://vote-dance.site
+pf|9876543210|EPFO: Your PF withdrawal of 1,84,000 is approved. Update UAN KYC at epfo-claim.in
+scheme|9876543210|Your electricity subsidy Rs 12,000 under PM Surya Ghar is sanctioned. Fill form: http://pmsuryaghar-apply.xyz
+lottery|9876543210|Hi, I'm from Flipkart lucky draw dept. You have won Tata Nexon. Deposit RTO charges 8,500 to get the car
+forwarding|9876543210|Sir aapka parcel return ho raha hai, delivery ke liye **61*9123456780# dial karo
+sim|9876543210|Airtel 5G upgrade: your 4G sim will stop working tonight. Share the 20 digit SIM number and OTP to upgrade
+points|9876543210|Dear customer your HDFC credit card points of 7850 is expiring on 22/12. Convert to cash here hdfc-points.co
+loan|9876543210|I am calling from Bajaj Finance. Your loan of 3 lakh is sanctioned at 2% interest. Pay insurance 2,999 first. 9123456780
+job|9876543210|Kya aap ghar baithe kaam karna chahte hai? Sirf copy paste. Mahine ke 40000. WhatsApp 9123456780
+loan|9876543210|भारत सरकार की ओर से 50 लाख तक का लोन बिना गारंटी। फाइल चार्ज 2500 रुपये जमा करें। 9123456780
+apk|9876543210|WhatsApp Pink version launched with new features. Download: whatsapp-pink.apk
+custody|9876543210|Aapka beta police station me hai, drugs case. Media me naam nahi aana chahiye to 1 lakh bhejo jaldi
+page|9876543210|Your Facebook page will be permanently deleted due to copyright violation. Appeal: https://fb-appeal-center.vercel.app
+lottery|9876543210|Congratulations!! Your mobile number is selected for Tata Group 150th anniversary gift. Claim car now http://tata-gift.buzz
+insurance|9876543210|SBI Life: Your policy matured amount 4,75,000. Share Aadhaar, PAN and cancelled cheque photo on WhatsApp 9123456780 to receive
+wrongpay|9876543210|Rs. 25,000 credited to your account by mistake from my side, please return, I am a poor student
+voter|9876543210|Dear voter, your voter ID is not linked. You cannot vote. Link now: voterid-link.in
+social|9876543210|Netflix: 1 year free subscription for first 1000 users, share with 5 groups & login http://nflx-free.live
+arrest|9876543210|This is from Amazon. A parcel with your Aadhaar has 200 grams MDMA, FIR is filed at Andheri East. Talk to DCP on Skype
+pension|9876543210|Sir I'm from Jeevan Pramaan, your pension will stop. Tell the OTP you received to submit life certificate
+invest|9876543210|Trade with Angel One VIP plan. 500% profit guaranteed in IPO. Join https://chat.whatsapp.com/xyz
+job|9876543210|Hi, I found your number on Naukri. Google Maps rating task, daily 3000. Interested reply 1
+tax|9876543210|Final warning!! House tax not paid, property will be sealed tomorrow. Pay to 9123456780 through PhonePe - Municipal Corporation
+wallet|9876543210|Your Paytm wallet is frozen. Scan this QR and pay Re 1 to activate
+remote|9876543210|Main aapke office ka IT support hu, AnyDesk ka code do warna laptop band ho jayega
+subsidy|9876543210|Gas subsidy of Rs 1,640 pending. Link bank account by calling 9123456780
+insurance|9876543210|Dear sir your car insurance expired, police will seize. Renew at 70% off, pay on UPI 9123456780
+cibil|9876543210|CIBIL score low? We increase to 800 in 7 days. Fees 1999. Contact 9123456780
+social|9876543210|Instagram: someone reported your account. Verify identity within 24 hrs or lose it ig-verify-support.com
+friend|9876543210|Good morning, this is Anita from Delhi. By mistake I added your number. What do you do? I do stock investment with my uncle
+job|9876543210|Hello, your resume has been passed. Salary is 15000-25000 a day. Please contact on WhatsApp wa.me/919123456780
+kyc|9876543210|YONO: Dear customer your account will be suspended, please complete your PAN update, click here http://bit.ly/3xYzAb1
+rummy|9876543210|You have received Rs 4500.00 from Junglee Rummy. Play and withdraw now http://rummy-cash.fun/x1
+kyc|9876543210|Dear Customer, your BSNL SIM KYC has been suspended by TRAI. Your SIM card will be blocked within 24 hrs. Call immediately 9123456780
+loan|9876543210|Your mobile number has been chosen for a loan of 500000 by Dhani finance. For process call 9123456780
+job|9876543210|Hi, I'm Linda, a recruiter from Flipkart. We need part time staff, flexible hours, commission 2000-5000. Add my whatsapp 9123456780
+scheme|9876543210|Finance Ministry is giving Rs 46,715 to every citizen because of the financial crisis. Click the link and give your details http://fin-help.site
+lic|9876543210|Mera naam Rahul hai, LIC office se. Aapki policy ka 1,20,000 refund milega, file banane ke liye 5,000 jama kare 9123456780
+blackmail|9876543210|I am a hacker and I have access to your phone. Send 500 dollars in bitcoin or all your contacts will get your private videos
+paper|9876543210|NEET 2026 paper available before exam, 100% same questions. Telegram @neetleak, 10k advance
+sale|9876543210|iPhone 15 at only Rs 9,999 in Flipkart Big Billion sale. Order now flipkart-bbd.shop
+recharge|9876543210|Jio is giving 84 days recharge of Rs 719 free to all on the wedding of Ambani's son. Click the blue link to recharge https://offer-jio.xyz
+prasad|9876543210|Ram Mandir prasad free home delivery. Book now at rammandir-prasad.org, only pay delivery 51
+fastag|9876543210|Your FASTag was recharged twice. To get refund fill this form https://forms.gle/AbCd12345
+romance|9876543210|I am Sophia, US army nurse in Syria. I have a box with 2.5 million dollars and need your help to receive it in India
+power|9876543210|You overpaid your electricity bill by Rs 1,450. Get refund on Google Pay. Contact 9123456780
+chain|9876543210|आपका व्हाट्सएप आज रात बंद होने वाला है। चालू रखने के लिए यह मैसेज 10 लोगों को भेजें
+lic|9876543210|आपकी एलआईसी पॉलिसी का पैसा आ गया है, 5000 रुपये टैक्स जमा करें। संपर्क 9123456780
+power|9876543210|मोबाइल में यह ऐप डाउनलोड करके बिल अपडेट करें, नहीं तो आज लाइट कट जाएगी http://bijli-bill.site
+stocks|9876543210|Prof. Sharma class 37: tomorrow's stock will hit 20% upper circuit. Open the institutional account from this link https://insti-trade.vip
+photo|9876543210|Hey is this you in this photo? http://insta-photo.link/xyz
+parcel|9876543210|We tried to deliver your DTDC consignment. Reschedule at http://dtdc-reschedule.help
+debit|9876543210|Your bank account will be debited Rs 590 for insurance. If you do not want it, cancel here http://pmjjby-cancel.in
+card|9876543210|Airtel Payments Bank se bol raha hu, aapka naya card bhej rahe hain, OTP confirm kar dijiye
+aadhaar|9876543210|Your Aadhaar card has been suspended due to misuse. Talk to our officer on 9123456780 to restore it
+licence|9876543210|Driving licence without test in 3 days. Only 3500. Send photo and Aadhaar on WhatsApp 9123456780
+pension|9876543210|पेंशन जारी रखने के लिए जीवन प्रमाण पत्र आज ही ऑनलाइन करें, ओटीपी बताएं
+rent|9876543210|I like your house on MagicBricks. I am a CISF officer, I will pay rent now, send your card number for army payment
+game|9876543210|Install Aviator game, 100 lagao 5000 kamao, instant withdrawal. Download aviator-win.apk
+tax|9876543210|GST department: your firm has a mismatch of Rs 3.2 lakh. Avoid prosecution, settle with officer on 9123456780
+bank|9876543210|Dear A/c holder your PNB One app will be deactivate today. Update your PAN No in the link https://pnb-one.live
+bank|9876543210|Aapke khate se 9,999 kat gaye hain. Refund ke liye turant customer care 9123456780 par baat kare
+courier|9876543210|Hello, I am calling from DHL. Your parcel has illegal items and Mumbai Crime Branch wants to talk to you. Press 2 for officer
+job|9876543210|Work with Amazon affiliates! Only 30 minutes daily with your phone, income 3500 every day. Message Riya on Telegram @riya_amz
+family|9876543210|Hi papa, I lost my phone and this is a friend's number. Need 18,500 for laptop repair right now. Send to this number please
+upi|9876543210|Cashback of Rs 1,999 is waiting in PhonePe. Open the notification, enter PIN and get it in your account
+electricity|9876543210|Your power supply will be cut at 10 pm for unpaid bill. Talk to JE Prakash 9123456780
+electricity|9876543210|बिजली विभाग: मीटर अपडेट नहीं होने के कारण आज रात कनेक्शन काटा जाएगा। 9123456780 पर बात करें
+invest|9876543210|Our WhatsApp group members made 40% this month in IPO stocks. Limited entry, join today https://chat.whatsapp.com/Gk3
+loan|9876543210|Emergency loan 50,000 in 5 minutes, only Aadhaar needed. Download QuickRupee https://quickrupee.example.test/app.apk
+lottery|9876543210|Congratulations! Coca-Cola anniversary draw: your number won 1 crore. Send name, address and bank details to claim
+sim|9876543210|Dear Vi customer your SIM is not verified. To avoid block, reply with last 4 digits of Aadhaar and the OTP
+tax|9876543210|You have a pending income tax refund of 32,450. Submit the form with card details https://it-refund-claim.online
+remote|9876543210|Your bank KYC can be done from home. Install QuickSupport and tell me the ID, I am from the branch
+page|9876543210|Meta Support: your page breaks our community standards and will be removed in 24 hours. Request review: https://meta-review-case.netlify.app
+blackmail|9876543210|Tumhara video call record kar liya hai. 25000 do warna Facebook par sab dosto ko bhej dunga
+scheme|9876543210|PM Awas Yojana 2026 new list is out. Pay 2,500 form charge and get 2.5 lakh for your house. Agent 9123456780
+gift|9876543210|Hi dear, I have sent a parcel with laptop and pounds from London. Pay the airport charge to the officer and receive it
+gas|9876543210|Indane: your gas KYC failed, connection will be stopped tonight. Send OTP to our agent 9123456780
+hospital|9876543210|Your brother had an accident and needs operation. Deposit 40,000 now to this UPI, doctor is waiting
+rent|9876543210|Fully furnished 2BHK in Koramangala only 9,000. I am abroad, pay one month advance and the key comes by courier
+crypto|9876543210|USDT to INR best rate, 10% extra. Send first and get money in 5 minutes. Telegram @usdtking
+challan|9876543210|Mandatory e-challan notice for your bike. Pay within 24 hours or licence will be cancelled https://echallan-parivahan.help
+code|9876543210|Hello, this is WhatsApp team. Your account is being logged in on another phone. Send the 6 digit code to stop it
+pf|9876543210|आपका पीएफ का पैसा निकालने के लिए केवाईसी जरूरी है। लिंक खोलें http://pf-kyc.site और बैंक की जानकारी भरें
+credit|9876543210|Your SBI credit card got a limit increase to 5 lakh. To activate, share card number and expiry with our executive
+bus|9876543210|Your bus ticket refund is stuck. Call redBus helpline 9123456780 and keep your debit card ready
+olx|9876543210|I want to buy your fridge. I will send QR, you scan and money will come to your account
+matrimony|9876543210|I saw your profile on Shaadi.com. I am a doctor in UK. I am sending you a gift, customs will call you for a small payment
+exam|9876543210|Police constable exam answer key confirmed, selection guaranteed for 2 lakh. Contact 9123456780
