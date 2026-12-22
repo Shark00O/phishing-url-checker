@@ -37,7 +37,20 @@ def test_missing_model_keeps_apk_rule(tmp_path):
         r, "See https://example.test/mobile.apk", load_model(tmp_path / "missing.pkl")
     )
     assert r["score"] == 25 and "APK download link" in r["reasons"]
-    assert "Spam model not loaded, using text checks only." in r["info"]
+    assert r["info"] == []
+
+
+def test_model_is_off_unless_asked_for(tmp_path, monkeypatch):
+    assert Checker(tmp_path, online=False).model is None
+    monkeypatch.setenv("PHISHING_CHECKER_SPAM_MODEL", "1")
+    assert Checker(tmp_path, online=False).model is not None
+
+
+def test_model_skips_text_it_cannot_read():
+    r = {"info": [], "score": 0, "reasons": []}
+    message_evidence(r, "कल सुबह कक्षा है", object())
+    assert r["score"] == 0
+    assert r["info"] == ["Spam model reads English only, so it was not used."]
 
 
 @pytest.mark.parametrize(
@@ -59,7 +72,9 @@ def test_apk_sms_counts_once_and_chat_ignores_a_text_file(tmp_path):
     r = checker.check(
         "phone", {"number": "56767", "message": "See https://example.test/demo.apk"}
     )
-    assert r["score"] == 25 and r["reasons"] == ["APK download link"]
+    # 30 for the risky link and 25 for the app download, each once.
+    assert r["score"] == 55
+    assert r["reasons"] == ["A link in the message looks risky.", "APK download link"]
     r = checker.check("message", {"text": "See https://example.test/demo.apk.txt"})
     assert "APK download link" not in r["reasons"]
 

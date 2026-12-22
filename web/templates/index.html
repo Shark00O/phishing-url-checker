@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Phishing Checker v1.0</title>
+  <title>Phishing Checker v1.1: check a suspicious link, SMS or email</title>
+  <meta name="description" content="Paste a suspicious link, SMS, WhatsApp message or email and see its warning signs. Knows scams common in India, in English, Hinglish and Hindi.">
+  <meta property="og:title" content="Phishing Checker">
+  <meta property="og:description" content="Got a suspicious link, SMS or WhatsApp message? Paste it here and see its warning signs.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/style.css">
   <script type="application/json" id="checker-settings">__CHECKER_SETTINGS__</script>
@@ -13,10 +17,10 @@
 <body>
   <div class="page">
     <header class="page-head">
-      <div class="title-row"><h1>Phishing Checker</h1><span class="version">v1.0</span></div>
-      <p>I check URLs, emails, SMS and chats for phishing signs.<br>
-        It checks text and lookup results without loading the destination page.<br>
-        Paste your text, select Check and read what to do next.</p>
+      <div class="title-row"><h1>Phishing Checker</h1><span class="version">v1.1</span></div>
+      <p>Got a suspicious link, SMS, WhatsApp message or email? Paste it, select Check and read what to do next.<br>
+        I look for scams common in India, in English, Hinglish and Hindi. I never open the page behind a link.</p>
+      <p lang="hi">संदिग्ध लिंक, SMS, WhatsApp मैसेज या ईमेल यहाँ पेस्ट करें और जाँचें।</p>
     </header>
     <noscript>Turn on JavaScript to use the checker.</noscript>
     <main>
@@ -50,7 +54,7 @@
           </form>
           <form id="form-phone" role="tabpanel" aria-labelledby="tab-phone" data-kind="phone" autocomplete="off" novalidate hidden>
             <label for="number">Sender number or SMS ID</label>
-            <input id="number" name="number" placeholder="56767" spellcheck="false" required>
+            <input id="number" name="number" placeholder="VM-ABCDEF-S or 98765 43210" spellcheck="false" required>
             <div class="actions"><button class="minor" type="button" data-block="add">Add to blocklist</button><button class="minor" type="button" data-block="remove">Remove from my list</button></div>
             <div class="field-head"><label for="sms">SMS text</label><button class="minor paste" type="button">Paste</button></div>
             <textarea id="sms" name="message" data-primary rows="4" placeholder="Paste the SMS here"></textarea>
@@ -58,12 +62,12 @@
             <p class="form-status" role="status"></p>
           </form>
           <form id="form-message" role="tabpanel" aria-labelledby="tab-message" data-kind="message" autocomplete="off" novalidate hidden>
-            <div class="field-head"><label for="message">Message to check</label><button class="minor paste" type="button">Paste</button></div>
+            <div class="field-head"><label for="message">WhatsApp or other message</label><button class="minor paste" type="button">Paste</button></div>
             <textarea id="message" name="text" data-primary rows="4" placeholder="Paste the chat or message here" required></textarea>
             <div class="actions"><button class="primary" type="submit">Check message</button><button type="reset">Clear</button></div>
             <p class="form-status" role="status"></p>
           </form>
-          <p class="privacy">Your input goes to the checker for scoring. It can look up domains and contact known shorteners for redirect headers. Your private blocklist stays in this browser.</p>
+          <p class="privacy">Your input goes to the checker for scoring. I do not save it. The checker can look up domains and ask known link shorteners where a short link goes. Your history and private blocklist stay in this browser.</p>
         </section>
         <section class="panel result" aria-labelledby="result-title">
           <div class="section-head"><h2 id="result-title" tabindex="-1">Result</h2><button id="copy" class="minor" type="button" hidden>Copy result</button></div>
@@ -71,7 +75,7 @@
           <div id="result-data" hidden>
             <div class="score-line"><span id="score"></span><span class="out-of">/ 100</span><strong id="band"></strong></div>
             <progress id="meter" max="100" value="0" aria-label="Risk score"></progress>
-            <div class="advice"><h3>What to do next</h3><p id="advice"></p></div>
+            <div class="advice"><h3>What to do next</h3><p id="advice"></p><p id="advice-hi" lang="hi"></p></div>
             <h3 id="reasons-title">Why this score</h3><ul id="reasons"></ul>
             <details id="lookup-details"><summary>Check details</summary><ul id="info"></ul></details>
             <div class="feedback"><span>Was this correct?</span><button type="button" data-vote="yes">Yes</button><button type="button" data-vote="no">No</button></div>
@@ -79,17 +83,24 @@
           </div>
         </section>
       </div>
+      <div class="side">
+      <section class="panel help" aria-labelledby="help-title">
+        <h2 id="help-title">Lost money or shared a code?</h2>
+        <p>Call <a href="tel:1930">1930</a> now and report it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>. Report a scam call or message at <a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in</a>.</p>
+        <p lang="hi">पैसे चले गए या कोड बता दिया? तुरंत <a href="tel:1930">1930</a> पर कॉल करें और cybercrime.gov.in पर शिकायत करें।</p>
+      </section>
       <aside class="panel history" aria-labelledby="history-title">
         <div class="section-head"><h2 id="history-title">Recent checks</h2><button type="button" class="minor" id="clear-history">Clear history</button></div>
         <p id="history-note" class="muted">Previews stay in this browser.</p>
         <ol id="history-list"></ol>
         <p id="history-empty">No saved checks yet.</p>
       </aside>
+      </div>
     </main>
     <footer><span>Sufiyaan Shaikh</span><nav aria-label="Project and feedback">
       <a href="https://github.com/Shark00O/phishing-url-checker" target="_blank" rel="noopener noreferrer">GitHub repository</a>
-      <a id="form-feedback" data-url="[GOOGLE_FORM_URL]" role="link" aria-disabled="true">Google Form</a>
-      <a id="issue-feedback" data-url="[GITHUB_ISSUES_URL]" role="link" aria-disabled="true">GitHub Issues</a>
+      <a id="form-feedback" role="link" aria-disabled="true">Google Form</a>
+      <a id="issue-feedback" role="link" aria-disabled="true">GitHub Issues</a>
     </nav></footer>
   </div>
 </body>

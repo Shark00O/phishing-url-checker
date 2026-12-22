@@ -74,7 +74,7 @@ HOVER = ("#c5cec5", "#4b554e")
 ACCENT = ("#275b38", "#b3dbb9")
 ON_ACCENT = ("#ffffff", "#14291a")
 BANDS = {
-    "Low": ("#22613a", "#b3dbb9"),
+    "Low": ("#4a545e", "#c4cbd2"),  # not green: few signs is not the same as safe
     "Medium": ("#795009", "#efc479"),
     "High": ("#9b2e29", "#ffaaa0"),
 }
@@ -139,7 +139,7 @@ class App(ctk.CTk):
     def __init__(self, history_path=None, checker=None):
         ctk.set_appearance_mode("Dark")
         super().__init__(fg_color=BASE)
-        self.title("Phishing Checker v1.0")
+        self.title("Phishing Checker v1.1")
         self.geometry("760x620")
         self.minsize(640, 520)
         self.font = ctk.CTkFont(family="Segoe UI", size=14)
@@ -542,7 +542,10 @@ class App(ctk.CTk):
         )
         f["bar"].configure(progress_color=BANDS[band])
         f["bar"].set(r["score"] / 100)
-        f["advice"].configure(text=self.settings["advice"][band])
+        advice = [self.settings["advice"][band], self.settings["advice_hi"][band]]
+        if band != "Low":
+            advice += ["", self.settings["help"], self.settings["help_hi"]]
+        f["advice"].configure(text="\n".join(advice))
         lines = ["- " + reason for reason in r["reasons"]]
         if r["info"]:
             lines.extend(["", "Check details", *r["info"]])

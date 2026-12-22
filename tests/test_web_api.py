@@ -8,8 +8,8 @@ import pytest
 import uvicorn
 
 from core import check_email, check_message, check_phone, check_url
-from core.checks import Checker
-from web.app import app
+from core.checks import ROOT, Checker
+from web.app import app, long_checks
 
 
 @pytest.fixture(scope="module")
@@ -148,3 +148,32 @@ def test_page_and_assets_are_served(request_web):
         assert status == 200
         assert content_type in headers["Content-Type"]
         assert body.strip()
+
+
+def test_oversized_text_is_refused(request_web):
+    allowed = {"text": "a " * 50_000}
+    assert request_web("POST", "/api/check-message", allowed)[0] == 200
+    status, headers, body = request_web(
+        "POST", "/api/check-message", {"text": "a " * 140_000}
+    )
+    assert status == 413
+    assert headers["Cache-Control"] == "no-store"
+    assert "too long" in json.loads(body)["detail"]
+
+
+def test_two_long_texts_at_a_time(request_web):
+    text = {"text": "a " * 15_000}
+    with long_checks, long_checks:
+        status, _, body = request_web("POST", "/api/check-message", text)
+        assert status == 503 and "busy" in json.loads(body)["detail"]
+        assert request_web("POST", "/api/check-message", {"text": "Hi"})[0] == 200
+    assert request_web("POST", "/api/check-message", text)[0] == 200
+
+
+def test_page_has_help_and_hindi_advice(request_web):
+    page = request_web("GET", "/")[2]
+    assert 'href="tel:1930"' in page and "https://cybercrime.gov.in" in page
+    settings = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
+    for key in ("advice", "advice_hi"):
+        assert set(settings[key]) == {"Low", "Medium", "High"}
+    assert "does not mean it is safe" in settings["advice"]["Low"]

@@ -1,21 +1,27 @@
 import re
 
+from .india_scams import add_scam_scripts
 from .phishing_checker import (
-    BRAND_WORDS,
     CONTACT_NUMBER,
     CREDENTIALS,
     MISSPELLINGS,
     OFFICIAL_BYPASS,
     add_text_combos,
-    analyze_links,
     brand_plus_action,
+    check_url,
+    copied_brand,
     get_band,
     has_brand_action_link,
     has_pressure,
     has_short_link,
     is_close_to_brand,
+    is_official,
     link_host,
+    mentioned,
+    plain_text,
+    read_markup,
     requested_secrets,
+    site_name,
 )
 
 # free email providers
@@ -26,11 +32,8 @@ QR_WORDS = ["scan the qr", "scan this qr", "qr code"]
 
 
 def main_domain(address):
-    # last two parts of a domain, so brand checks do not fire on subdomains
-    labels = address.rsplit("@", 1)[-1].lower().split(".")
-    if len(labels) < 2:
-        return address.lower()
-    return ".".join(labels[-2:])
+    # the registered site, so brand checks do not fire on subdomains
+    return site_name(address.rsplit("@", 1)[-1].lower().rstrip("."))
 
 
 def has_lookalike_letters(text):
@@ -39,8 +42,7 @@ def has_lookalike_letters(text):
 
 def claims_company(text):
     # the message names a bank, company or delivery firm the user may trust
-    lower = text.lower()
-    return any(word in lower for word in BRAND_WORDS) or "delivery" in lower
+    return bool(mentioned(text)) or "delivery" in text.lower()
 
 
 def check_email(
@@ -51,7 +53,7 @@ def check_email(
     reply_to=None,
     *,
     url_checker=None,
-    mismatch_details=None
+    mismatch_details=None,
 ):
     sender = sender.strip()
     display_name = (display_name or "").strip()
@@ -78,16 +80,21 @@ def check_email(
 
     sender_domain = sender.split("@")[1].lower()
     sender_main = main_domain(sender_domain)
+    names = display_name + " " + sender
+    links, body = read_markup(body)
+    link_results = [(url_checker or check_url)(href) for _, href in links]
+    display_name, subject, body = map(plain_text, (display_name, subject, body))
     combined = subject + " " + body
 
+    official = is_official(sender_domain)
     for fake in MISSPELLINGS:
-        if fake in sender_domain:
+        if fake in sender_domain and not official:
             result["score"] += 30
             result["reasons"].append("The sender address uses a misspelled brand name.")
             break
     else:
         sender_label = sender_main.split(".")[0]
-        if is_close_to_brand(sender_label):
+        if not official and is_close_to_brand(sender_label):
             result["score"] += 30
             result["reasons"].append(
                 "The sender address is a close typo of a real brand."
@@ -99,8 +106,16 @@ def check_email(
             "The sender domain uses a brand name with login, verify or secure words."
         )
 
-    for word in BRAND_WORDS:
-        if word in display_name.lower() and word not in sender_main:
+    copied = copied_brand(sender_domain)
+    if copied:
+        result["score"] += 30
+        result["reasons"].append(
+            f"The sender uses the name {copied} but not one of its official domains I know."
+        )
+
+    for word in mentioned(display_name):
+        # Real bank domains such as sbi.co.in do not need the word bank.
+        if word not in sender_main and not (official and word == "bank"):
             result["score"] += 30
             result["reasons"].append(
                 "The display name shows a brand the sender address does not use."
@@ -123,7 +138,6 @@ def check_email(
                 "The reply-to address goes to a different domain than the sender."
             )
 
-    links, link_results = analyze_links(body, url_checker)
     mismatched = False
     for link_shown, href in links:
         if link_shown and re.match(r"(?:https?://|www\.)", link_shown, re.IGNORECASE):
@@ -191,14 +205,15 @@ def check_email(
             break
 
     # hidden check 13: look-alike letters in the names
-    if has_lookalike_letters(display_name + " " + sender):
+    if has_lookalike_letters(names):
         result["score"] += 25
         result["reasons"].append("The sender name uses look-alike letters.")
 
     # hidden check 14: a body link goes somewhere other than the sender domain
+    company_claim = claims_company(combined)
     for _shown, href in links:
         target = link_host(href)
-        if target and main_domain(target) != sender_main and claims_company(combined):
+        if company_claim and target and main_domain(target) != sender_main:
             result["score"] += 20
             result["reasons"].append(
                 "A link in the email goes to a different place than the sender."
@@ -225,6 +240,8 @@ def check_email(
         or has_short_link(links)
         or any(r["score"] >= 30 for r in link_results)
     )
+    risky = any(r["score"] >= 30 for r in link_results)
+    add_scam_scripts(result, display_name + " " + combined, links, risky, sender_main)
     add_text_combos(
         result, combined, asked, risky_link, bool(links or CONTACT_NUMBER.search(body))
     )

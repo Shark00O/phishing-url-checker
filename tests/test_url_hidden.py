@@ -30,9 +30,9 @@ def test_hidden_close_typo():
     assert has_reason(r, "close typo of a real brand")
 
 
-def test_hidden_close_typo_tld():
+def test_brand_with_unusual_ending():
     r = check_url("https://amazon.cm/deals")
-    assert has_reason(r, "close typo of a real brand")
+    assert has_reason(r, "real brand name with an unusual ending")
 
 
 def test_hidden_port_number():

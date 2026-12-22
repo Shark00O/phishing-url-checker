@@ -1,0 +1,13 @@
+# Lets Render set up the website from this repository: New > Blueprint.
+services:
+  - type: web
+    name: phishing-checker
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m pip install -r web/requirements-web.txt
+    startCommand: python -m uvicorn web.app:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.14"

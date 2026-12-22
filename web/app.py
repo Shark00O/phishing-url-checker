@@ -1,5 +1,6 @@
 import json
 import sys
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -10,6 +11,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 WEB_DIR = Path(__file__).resolve().parent
+# app.js checks the same limit before sending.
+MAX_BODY = 128 * 1024
+# A long text can need a second or two of work. Two at a time leaves room for everyone else.
+LONG_TEXT = 20_000
+long_checks = threading.BoundedSemaphore(2)
 if __name__ == "__main__":
     sys.path.insert(0, str(WEB_DIR.parent))
 
@@ -53,6 +59,32 @@ class MessageInput(BaseModel):
     text: str
 
 
+class BodyLimit:
+    """Stop reading a request as soon as it passes the limit."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        size = 0
+
+        async def limited():
+            nonlocal size
+            message = await receive()
+            size += len(message.get("body", b""))
+            if size > MAX_BODY:
+                raise HTTPException(
+                    status_code=413,
+                    detail="This text is too long. Paste only the part you want to check.",
+                )
+            return message
+
+        await self.app(scope, limited if scope["type"] == "http" else receive, send)
+
+
+app.add_middleware(BodyLimit)
+
+
 @app.middleware("http")
 async def response_headers(request: Request, call_next):
     response = await call_next(request)
@@ -91,24 +123,39 @@ def public_result(result):
     return {key: result[key] for key in ("score", "band", "reasons", "info")}
 
 
+def run_check(kind, data):
+    fields = data.model_dump()
+    size = sum(len(value) for value in fields.values() if isinstance(value, str))
+    if size <= LONG_TEXT:
+        return public_result(app.state.checker.check(kind, fields))
+    if not long_checks.acquire(blocking=False):
+        raise HTTPException(
+            status_code=503, detail="The checker is busy. Try again in a minute."
+        )
+    try:
+        return public_result(app.state.checker.check(kind, fields))
+    finally:
+        long_checks.release()
+
+
 @app.post("/api/check-url")
 def url_route(data: UrlInput):
-    return public_result(app.state.checker.check("url", data.model_dump()))
+    return run_check("url", data)
 
 
 @app.post("/api/check-email")
 def email_route(data: EmailInput):
-    return public_result(app.state.checker.check("email", data.model_dump()))
+    return run_check("email", data)
 
 
 @app.post("/api/check-phone")
 def phone_route(data: PhoneInput):
-    return public_result(app.state.checker.check("phone", data.model_dump()))
+    return run_check("phone", data)
 
 
 @app.post("/api/check-message")
 def message_route(data: MessageInput):
-    return public_result(app.state.checker.check("message", data.model_dump()))
+    return run_check("message", data)
 
 
 if __name__ == "__main__":

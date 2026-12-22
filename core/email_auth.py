@@ -6,11 +6,10 @@ from email.utils import parseaddr
 from functools import lru_cache
 
 import dns.resolver
-from bs4 import BeautifulSoup
 from checkdmarc.utils import get_base_domain
 
 from .domain_check import public_domain
-from .phishing_checker import BRAND_WORDS, link_host
+from .phishing_checker import BRAND_WORDS, extract_links, link_host
 
 
 def mail_fields(raw):
@@ -39,13 +38,9 @@ def mail_fields(raw):
 
 
 def mismatches(body):
-    if not re.search(r"<a\b", body, re.IGNORECASE):
-        return []
     findings = []
-    for a in BeautifulSoup(body, "html.parser").find_all("a", href=True):
-        shown = a.get_text(" ", strip=True)
-        href = a["href"].strip()
-        if not href.startswith(("http://", "https://", "//")):
+    for shown, href in extract_links(body):
+        if not shown or not href.startswith(("http://", "https://", "//")):
             continue
         dest = link_host(href)
         if not dest:

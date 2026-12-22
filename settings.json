@@ -1,11 +1,18 @@
 {
   "advice": {
-    "Low": "No strong signs found. This does not prove safe. If you were not expecting this link, open the official app or site yourself instead of clicking it.",
-    "Medium": "Be careful. Do not log in from this link. Go to the official site or app yourself and check there.",
-    "High": "Do not click, do not log in, do not share OTP, password, UPI PIN, PAN or Aadhaar number. Delete the message."
+    "Low": "Few warning signs found. That does not mean it is safe. If you were not expecting it, open the official app or site yourself instead of using the link.",
+    "Medium": "Be careful. Do not log in, pay or share a code from here. Open the official app or site yourself and check there.",
+    "High": "Do not click, call back, pay or install anything. Do not share your OTP, password, UPI PIN, PAN or Aadhaar number. Take a screenshot, then block the sender."
   },
+  "advice_hi": {
+    "Low": "कम संकेत मिले हैं। इसका मतलब यह नहीं कि यह सुरक्षित है। अगर आपको इसकी उम्मीद नहीं थी, तो लिंक की जगह आधिकारिक ऐप या वेबसाइट खुद खोलें।",
+    "Medium": "सावधान रहें। यहाँ से लॉगिन या भुगतान न करें और कोई कोड साझा न करें। आधिकारिक ऐप या वेबसाइट खुद खोलकर जाँचें।",
+    "High": "क्लिक न करें, वापस कॉल न करें, पैसे न भेजें और कुछ भी इंस्टॉल न करें। अपना OTP, पासवर्ड, UPI PIN, PAN या आधार नंबर किसी को न दें। स्क्रीनशॉट लें, फिर भेजने वाले को ब्लॉक करें।"
+  },
+  "help": "Lost money or shared a code? Call 1930 now and report it at cybercrime.gov.in.",
+  "help_hi": "पैसे चले गए या कोड बता दिया? तुरंत 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत करें।",
   "feedback": {
     "form": "[GOOGLE_FORM_URL]",
-    "issues": "[GITHUB_ISSUES_URL]"
+    "issues": "https://github.com/Shark00O/phishing-url-checker/issues"
   }
 }

@@ -35,6 +35,7 @@ function renderResult() {
   byId("reasons").hidden = !result.reasons.length;
   byId("reasons").replaceChildren(...result.reasons.map((reason) => makeText("li", reason)));
   byId("advice").textContent = advice[result.band];
+  byId("advice-hi").textContent = settings.advice_hi[result.band];
   const info = result.info || [];
   byId("lookup-details").hidden = !info.length;
   byId("info").replaceChildren(...info.map((line) => makeText("li", line)));
@@ -61,6 +62,7 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const maxBody = 128 * 1024; // web/app.py enforces the same limit.
 const historyKey = "phishing-checker.v1.history";
 
 function blockKey(number) {
@@ -220,12 +222,18 @@ for (const form of forms) {
       try { fields.personal_match = localStorage.getItem(blockKey(fields.number)) === "1"; }
       catch { listUnavailable = true; }
     }
+    const body = JSON.stringify(fields);
+    if (new Blob([body]).size > maxBody) {
+      status.textContent = "This text is too long. Paste only the part you want to check.";
+      tabState.request = null;
+      return;
+    }
     submit.disabled = true;
     status.textContent = "Checking…";
     try {
       const response = await fetch("/api/check-" + kind, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields), signal: request.signal, cache: "no-store",
+        body, signal: request.signal, cache: "no-store",
       });
       const data = await response.json();
       if (tabState.request !== request) return;
@@ -279,10 +287,9 @@ for (const link of feedbackLinks) {
   let url;
   try {
     url = new URL(configured);
-  } catch {
-    continue;
-  }
-  if (url.protocol !== "https:" || !url.hostname) continue;
+  } catch { /* not set yet */ }
+  link.hidden = !url || url.protocol !== "https:" || !url.hostname;
+  if (link.hidden) continue;
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";

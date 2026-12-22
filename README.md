@@ -1,61 +1,100 @@
-# Phishing Checker v1.0
+# Phishing Checker v1.1
 
-I built this to help me decide what to do when a link or message looks suspicious. I can paste a URL, email, SMS or chat and see which parts of the text raised its score. The desktop app and website use the same four Python checks.
+I built this to help people in India decide what to do when a link or message looks suspicious. I paste a URL, email, SMS or chat and see which signs raised its score and what to do next. It knows common scams in English, Hinglish and Hindi. The desktop app and the website use the same Python checks.
+
+> **Lost money or shared a code?** Call **1930** now and report it at [cybercrime.gov.in](https://cybercrime.gov.in). Report a scam call or message at [sancharsaathi.gov.in](https://sancharsaathi.gov.in).
 
 ## How I use it daily
 
-I open the web checker at `[WEB_LINK]` or start the Windows app. I choose the tab, paste the text and select **Check**. For email or SMS I also enter the sender. The score runs from 0 to 100. Low is 0 to 29, Medium is 30 to 59, and High is 60 to 100. I read **What to do next** before acting. If someone asks for my OTP, password, UPI PIN, PAN or Aadhaar number, I treat it as high risk even if the score is lower.
+I open the website or start the Windows app, choose the tab, paste the text and select **Check**. For email or SMS I also enter the sender. The score runs from 0 to 100.
+
+| Score | Band | What it means |
+| --- | --- | --- |
+| 0 to 29 | Low | Few warning signs. **This does not mean it is safe.** |
+| 30 to 59 | Medium | Be careful and check on the official app or site. |
+| 60 to 100 | High | Do not click, pay, call back or install anything. |
+
+I read **What to do next** before acting. If someone asks for my OTP, password, UPI PIN, PAN or Aadhaar number, I treat it as high risk even if the score is lower.
 
 ## What it checks
 
+### Indian scams
+
+SMS, chat and email go through a list of scam stories. One word such as "electricity" never counts. Each story needs several signs together, and the result names the scam in plain words.
+
+- Electricity or gas cut-off, KYC, blocked account, SIM and FASTag messages that push a mobile number, a strange link or an app.
+- Digital arrest, fake police, CBI, customs, court and TRAI messages.
+- Online task jobs, easy daily income, and fees or deposits to get a job.
+- "This is my new number, send money", emergencies, wrong transfers and fake bosses who want gift cards.
+- A UPI PIN, QR scan or collect request to receive money, and fake debit alerts.
+- Parcel address, customs, lottery, reward points, tax refund, free scheme, instant loan and sure profit offers.
+- APK files sent as a challan, bill, bank app or wedding card, and notices sent as ZIP files.
+- Account takeover codes, call forwarding codes, screen sharing apps, fake customer care numbers, fake army buyers and blackmail.
+- Foreign fortunes, leaked exam papers, mobile towers, old coins, rentals with an absent owner, and copyright notices sent to page owners.
+
+A general rule covers stories that are not on the list. It looks for what every scam needs: a private way to reach me (a mobile number, a chat or an unknown link), something to do, and a loss to fear or a gain to want. Together they score at least Medium. It skips sender IDs in the registered format, such as `VM-HDFCBK-S`, and links to official or popular sites.
+
+Police and bank warnings about these scams use the same words, so the stories skip a warning unless it carries a risky link, an app file or a mobile number to call.
+
 ### URL
 
-- HTTP, an IP address, an @ sign or an explicit port.
-- Punycode, Greek or Cyrillic letters, invisible characters, known misspellings and close brand typos. The checker looks for one or two edits and common digit swaps.
-- A brand outside the main domain, a brand mixed with login or verify words, or a brand near the start of several subdomains.
-- More than three subdomains, a known shortener, more than 100 characters, repeated hyphens or a brand mixed with digits.
-- Pressure words, including KYC and account verification, encoded or redirect-like paths, listed suffixes and program file endings such as `.exe`.
-- A look-alike label next to the suffix, plus certain exact brand labels on less common suffixes. A secret term, a separate risky sign and urgent wording can add points together.
-- I compare the URL and hostname with cached indicators. A match in either feed adds 40 once. A domain registered less than 30 days ago adds 25. For a known shortener I read up to five redirect headers and score the destination text. I stop before requesting the destination page.
+- HTTP, an IP address in any form a browser accepts, a port, punycode, Greek or Cyrillic letters and invisible characters.
+- A disguised address such as `https://www.paypal.com@other.test/`, or a backslash that hides the real site. The checker reads the address the way a browser does.
+- A brand on a domain that is not one of its official sites, a close typo, a brand mixed with login or verify words, or a brand near the start of several subdomains.
+- A free website service such as `pages.dev` or `blogspot.com`, which banks and government offices do not use.
+- Known shorteners, long addresses, repeated hyphens, pressure words, encoded paths, endings often seen in spam, and links to program files or Android apps.
+- I compare the URL with saved phishing lists. A listed page always scores High. Another page on a listed host adds 40. A domain registered less than 30 days ago adds 25. For a known shortener I read up to five redirect headers and score the destination text. I stop before requesting the destination page.
+
+Official sites are listed in [`core/brands.py`](core/brands.py). Every `.bank.in`, `.gov.in` and `.nic.in` name counts as official, because only licensed banks and government offices can get one. If a real company site gets a warning, that list is the place to add it.
 
 ### Email
 
-- The sender domain has a brand typo or a brand mixed with an action word. A brand in the display name differs from the sender, or a company claim comes from a free mail service.
-- An optional reply-to address has a missing or different domain. The displayed link and its destination differ, a link scores Medium or High, or a company message points outside the sender domain.
-- Pressure words, requests for credentials, a brand mixed with action words in a link, or instructions to use a QR code or avoid the official contact.
-- Invoice, refund or prize wording in the subject, look-alike letters in a name, program attachments and double extensions such as `notes.pdf.exe`. It checks the pasted names only.
-- I can paste headers or open an `.eml` file on desktop. The checker compares visible domains and brand names with link destinations. It looks up SPF and DMARC policies. The result shows message verdicts reported in the pasted Authentication-Results header. Anyone can edit pasted headers. A published policy alone cannot prove a message passed.
+- A sender domain with a brand typo or an unofficial brand name. A brand in the display name that the sender does not use, or a company claim from a free mail service.
+- A reply-to address on a different domain, a displayed link that differs from its destination, a risky link, or a company message that points outside the sender domain.
+- Requests for credentials, pressure words, instructions to use a QR code or avoid the official contact, program attachments and double extensions such as `notes.pdf.exe`. It checks the pasted names only.
+- I can paste headers or open an `.eml` file on desktop. The checker looks up SPF and DMARC policies and shows the verdicts reported in the pasted Authentication-Results header. Anyone can edit pasted headers. A published policy alone cannot prove a message passed.
 
 ### Phone / SMS
 
-- An OTP, password, UPI PIN, CVV or bank login request, app or APK download wording, or an instruction to call a different number.
-- An overseas-looking number making an Indian bank or delivery claim, an ordinary number used for a company message, or a look-alike sender ID.
-- A short link, a Medium or High link, a brand mixed with action words in a link, or a destination behind words such as “click here.”
-- KYC, blocked accounts, delivery failures, prize claims, pressure words and instructions to avoid the official number.
-- I check number format offline. The carrier, region and type are hints from the numbering plan. I can add or remove my own numbers on this device. A match in either list adds 40 once. The bundled list has 20 distinct international numbers explicitly labeled spam or scam. I left out country-specific short codes and DND opt-outs. An opt-out records a subscriber's preference. [Public list and revision](https://github.com/Oros42/phone-blacklist/tree/02bb0dadb073edd4ed89ded111be704b78942a93)
+- The sender. Numbers starting with 0, +91 or 0091, landlines, 1800 and 1860 numbers, the 1600 series used by banks, and sender IDs such as `VM-HDFCBK-S` are all understood. A sender ID can be faked, so a genuine one removes no points.
+- A foreign number making an Indian claim, an ordinary mobile number used for a bank or company message, a look-alike sender ID, or a different number to call back.
+- Requests for an OTP, password, PIN, CVV or card number, short or risky links, app downloads and KYC, blocked account, delivery or prize wording.
+- I check number format offline. The carrier, region and type are hints from the numbering plan. I can add or remove my own numbers on this device. A match in either list adds 40 once. The bundled list has 20 international numbers explicitly labeled spam or scam. [Public list and revision](https://github.com/Oros42/phone-blacklist/tree/02bb0dadb073edd4ed89ded111be704b78942a93)
 
 ### Message
 
-- The highest-scoring link in the text, known shorteners, brand and action words in a hostname, and links hidden behind plain words.
-- Requests for credentials, a fee for a prize or job, brand or government claims, or instructions to use a different number or link.
-- Pressure words, free gift or job offers, requests to forward the text, a generic greeting with a listed spelling mistake, or instructions to avoid the official number.
-- SMS and chat share a small offline spam model and a rule for APK links. A model probability of at least 0.80 adds 30. From 0.60 up to 0.80 it adds 15. Check details shows the probability rounded to two decimal places. I use the unrounded value for scoring.
+- The riskiest link in the text, including links written without `http`. An SMS or chat is never rated lower than the worst link inside it. Links hidden behind plain words also count.
+- Requests for credentials, a fee for a prize or job, a different number or link to contact, free gift or job offers, requests to forward the text, and a generic greeting with a listed spelling mistake.
+- Words written in styled or Cyrillic letters, with invisible characters, or as O.T.P. are read as normal text.
 
-In email, SMS and chat, the checker also looks for a credential request with a risky link and urgency. A brand name with a link or number and a request for a secret can add points too.
+## How well it works
+
+I measured this on 22 December 2026 with online lookups off, so these numbers come from the text rules alone.
+
+| Test | v1.0 | v1.1 |
+| --- | --- | --- |
+| 300 links from the OpenPhish list, flagged Medium or High | 55 | 205 |
+| 500 popular sites and 217 Indian pages, wrongly flagged | 28 | 0 |
+| 30 scam SMS the rules had never seen, flagged | 9 | 18 |
+| 45 genuine SMS the rules had never seen, wrongly flagged | 9 | 0 |
+
+**About 4 in 10 scams with new wording still scored Low.** That is why Low never means safe.
+
+I tuned the link rules on those lists, so expect more mistakes on new links. I wrote the messages myself, in the style of reported scams and everyday Indian chat, because I had no collection of real ones. Real messages will differ. The SMS rows are the first run on a set written after the rules. I then added rules for the misses, and all 502 messages from every round are now tests in [`tests/messages`](tests/messages).
 
 ## What it does not do
 
-The checker never loads a submitted destination page, calls a number, replies or downloads an attachment. Online it refreshes feed data, sends domains to WHOIS or DNS, and sends short-link paths and queries to their shortener to read redirect headers. Low means it found few signs. It does not prove anything is safe. A convincing copy with none of the listed signs can still score Low.
+The checker never loads a submitted destination page, calls a number, replies or downloads an attachment. Online it refreshes feed data, sends domains to WHOIS or DNS, and sends short-link paths and queries to their shortener to read redirect headers. Low means it found few signs. It does not prove anything is safe. A new or well-written scam can still score Low.
 
-Desktop checks run on my PC. For fully offline use I set `$env:PHISHING_CHECKER_OFFLINE='1'` before starting either app. Failed lookups add zero. Saved feed matches, text checks, the model and the blocklist still work. The website sends each submitted input to its backend for scoring. The server does not save messages, numbers, votes or check history. Both versions keep up to 50 local previews and show the latest 10. Email and SMS use sender previews. URL and chat previews have a 60-character limit. Short chats leave out the last word. **Clear History** removes the saved previews on that device or browser.
+Desktop checks run on my PC. For fully offline use I set `$env:PHISHING_CHECKER_OFFLINE='1'` before starting either app. Failed lookups add zero. The website sends each submitted input to its backend for scoring. The server does not save messages, numbers, votes or check history. Both versions keep up to 50 local previews and show the latest 10. Email and SMS use sender previews. URL and chat previews have a 60-character limit. Short chats leave out the last word. **Clear History** removes the saved previews on that device or browser.
 
-I refresh the OpenPhish community feed at startup if the saved copy is at least six hours old. While the app runs it checks again every six hours. A download failure keeps the previous copy. URLhaus retired its keyless export. If I already have an authorized plain-text URLhaus export, I place it in the local data folder as `urlhaus.txt` and restart with updates enabled. The app identifies missing or stale feeds in Check details. [OpenPhish community feed](https://openphish.com/phishing_feeds.html) · [URLhaus export requirements](https://urlhaus.abuse.ch/api/)
+While the app runs it downloads the OpenPhish community feed when the saved copy is at least six hours old. A download failure keeps the previous copy and is retried within 30 minutes. URLhaus retired its keyless export. If I already have an authorized plain-text URLhaus export, I place it in the local data folder as `urlhaus.txt`. The app identifies missing or stale feeds in Check details. [OpenPhish community feed](https://openphish.com/phishing_feeds.html) · [URLhaus export requirements](https://urlhaus.abuse.ch/api/)
 
-On Windows the local data folder is `%LOCALAPPDATA%\PhishingChecker\data`. I can set `PHISHING_CHECKER_DATA` to choose a different folder. Feed indicators go in `feeds_cache.db`. My desktop numbers go in `my_blocklist.db` and the bundled seed stays read-only. On the website my list stays in browser storage. Add and Remove make no request. A phone check sends the current number and a yes/no match for that number.
+On Windows the local data folder is `%LOCALAPPDATA%\PhishingChecker\data`. I can set `PHISHING_CHECKER_DATA` to choose a different folder. Feed indicators go in `feeds_cache.db`. My desktop numbers go in `my_blocklist.db` and the bundled seed stays read-only. On the website my list stays in browser storage. A phone check sends the current number and a yes/no match for that number.
 
 ## How I run it
 
-From the project folder in PowerShell, I use Python with Tk installed. I built the Windows copies with 64-bit Python 3.15.2. I set up the environment once.
+From the project folder in PowerShell, I use Python 3.13 or newer with Tk installed. I set up the environment once.
 
 ```powershell
 python -m venv venv
@@ -63,48 +102,59 @@ python -m venv venv
 python -m pip install -r requirements.txt -r web/requirements-web.txt
 ```
 
-I run `python desktop/main.py` for the desktop app or `python web/app.py` for the website. For the website I open `http://127.0.0.1:8000`. The phone and Render steps are in the [web guide](web/README.md).
+I run `python desktop/main.py` for the desktop app or `python web/app.py` for the website. For the website I open `http://127.0.0.1:8000`. The steps for a phone and for putting the site online are in the [web guide](web/README.md).
 
-For a ready-built desktop copy, I extract **PhishingChecker-addon-Windows.zip** and run **PhishingChecker.exe** inside the extracted folder. I keep `_internal` beside it. The separate **PhishingChecker-addon.exe** download runs on its own. It usually starts slower because it unpacks files when it opens. Both builds are unsigned. I can compare the download against the published SHA-256 checksum.
+### Windows download
 
-On Windows with Tk 9, **Hide to tray** keeps the checker open. **Show** brings it back, **Check Clipboard** checks the clipboard as a URL, and **Quit** exits. If the tray is unavailable I use the main window. The Paste button in a tab just fills in the text.
+The [Releases page](https://github.com/Shark00O/phishing-url-checker/releases) has `PhishingChecker.exe`. The v1.0 file there is older than this page and does not have the checks for Indian scams. The app is unsigned, so Windows may warn before it opens. GitHub shows a SHA-256 checksum next to the file, and I can compare my download against it.
 
-To run the checks or rebuild either Windows download, I use these commands in the same environment.
+To build a new one without a Windows PC, I open the **Actions** tab on GitHub, choose **Windows app** and select **Run workflow**. The finished run has the single file, a ZIP of the folder version and their checksums to attach to a release. On a Windows PC I use these commands in the same environment. They write to `dist\PhishingChecker` and `dist\onefile\PhishingChecker.exe`.
 
 ```powershell
-python -m pip install pytest==9.2.0 black==26.10.1 ruff==0.17.6 pyinstaller==6.22.3
-python -m pytest
-python -m black --check .
-python -m ruff check .
+python -m pip install pyinstaller==6.22.3
 .\desktop\build_exe.bat
 .\desktop\build_exe_onefile.bat
 ```
 
-The folder build goes to `dist\PhishingChecker`. The single file goes to `dist\onefile\PhishingChecker.exe`. I measured 84,946,134 bytes for the standalone EXE, up from 15,559,868 bytes before this add-on. Its window appeared in 4.38 seconds in one launch on my build PC. The new folder launcher is 27,720,222 bytes and the complete folder ZIP is 86,150,059 bytes.
+With Tk 9, **Hide to tray** keeps the checker open. **Show** brings it back, **Check Clipboard** checks the clipboard as a URL, and **Quit** exits. The Paste button in a tab just fills in the text.
 
-I used the following libraries for the add-on.
+### Tests
 
-- requests downloads the feed and reads headers from known shorteners. The training script also uses it to download the public dataset.
+GitHub runs these on every push.
+
+```powershell
+python -m pip install -r scripts/requirements-model.txt pytest==9.2.0 black==26.10.1 ruff==0.17.6
+python -m pytest
+python -m black --check .
+python -m ruff check .
+```
+
+To teach it a new scam, I add the message to `tests/messages/scams.txt`, add its story to [`core/india_scams.py`](core/india_scams.py), and run the tests. They fail if a genuine message starts to score Medium. Real scam messages with the private details removed are the best way to improve it.
+
+### Libraries
+
+- requests downloads the feed and reads headers from known shorteners.
 - tldextract reads a bundled suffix list to find a registrable domain without updating that list online.
 - python-whois looks up registration dates.
 - phonenumbers checks the numbering plan, carrier, region and type offline.
-- scikit-learn trains and runs the SMS classifier.
-- joblib saves and loads the model shipped with this project.
 - checkdmarc identifies the organizational domain for email policy and link comparisons.
 - dnspython reads public SPF and DMARC TXT records.
-- beautifulsoup4 reads visible anchor text and the href in pasted HTML.
 
-I can retrain with `python scripts/train_sms_model.py`. It checks the UCI download fingerprint, removes duplicate normalized texts, and adds 24 fictional Indian examples to training only. I compared TF-IDF logistic regression and multinomial Naive Bayes on a validation split. Naive Bayes won. On a separate set of 771 held-out messages, accuracy was 98.31%, spam precision was 100.00% and recall was 86.02%. The saved model is 172,766 bytes. Those numbers describe that split and do not measure performance on new Indian messages. [UCI SMS Spam Collection, data citation and CC BY 4.0 terms](https://doi.org/10.24432/C5CC84)
+### The old spam model
+
+v1.0 added points from a small spam model. It learned from UK and Singapore texts, and on my Indian messages it rated genuine bank alerts as high as scams, so it is off. To use it anyway, I install `scripts/requirements-model.txt` and set `PHISHING_CHECKER_SPAM_MODEL=1`. I can retrain it with `python scripts/train_sms_model.py`, but it needs real Indian messages to be useful. [UCI SMS Spam Collection, data citation and CC BY 4.0 terms](https://doi.org/10.24432/C5CC84)
 
 ## How to give feedback
 
-After a check, **Was this correct?** lets me choose Yes for the Google Form or No for GitHub Issues. **Copy Result** copies the score, band and reasons. I share a made-up example if a check looks wrong. I leave out private messages, real numbers and credentials.
+After a check, **Was this correct?** opens [GitHub Issues](https://github.com/Shark00O/phishing-url-checker/issues). I share a made-up example if a check looks wrong. I leave out private messages, real numbers and credentials. **Copy Result** copies the score, band and reasons.
 
-Google Form: `[GOOGLE_FORM_URL]`  
-GitHub Issues: `[GITHUB_ISSUES_URL]`
-
-I set both HTTPS links in `settings.json` before publishing, then rebuild the Windows copies. Until I add them the buttons show a thank-you message.
+To send Yes votes to a Google Form, I put its HTTPS link in `settings.json` as `form`.
 
 ## Things that are not perfect yet
 
-The brand and phrase lists are short. A real notice can score high and wording outside the lists can slip through. Some older sender rules compare the last two labels, which can group unrelated sites on suffixes such as `.co.uk`. The phone list is a small historical snapshot and numbers can change hands. Short codes have no carrier lookup. WHOIS can hide dates and some shorteners refuse HEAD requests. I cannot authenticate a sender from a pasted address. Local history previews and blocklists can still contain private details.
+- Scams change every week. New wording can slip through, and a real notice can score high.
+- It reads English, Hinglish and Hindi. In Kannada, Tamil, Telugu and other languages it checks only links, numbers and English words.
+- The list of official sites is short. A real company site that is missing gets a Medium warning.
+- The feed has about 300 current links from around the world, so few Indian scams are in it.
+- The phone list is a small historical snapshot. Short codes have no carrier lookup. WHOIS can hide dates and some shorteners refuse HEAD requests. I cannot authenticate a sender from a pasted address.
+- Local history previews and blocklists can still contain private details.

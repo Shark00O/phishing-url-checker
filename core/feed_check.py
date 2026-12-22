@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 
-from .phishing_checker import URL_SHORTENERS
+from .phishing_checker import URL_SHORTENERS, browser_url
 
 OPENPHISH = "https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt"
 SOURCES = ("OpenPhish", "URLhaus")
@@ -18,6 +18,7 @@ SIX_HOURS = 21600
 
 def url_parts(value):
     try:
+        value = browser_url(value)
         if "://" not in value:
             value = "https:" + value if value.startswith("//") else "https://" + value
         parts = urlsplit(value)
@@ -33,6 +34,18 @@ def url_parts(value):
         )
     except (ValueError, UnicodeError):
         return None
+
+
+def listing_keys(url):
+    """The page itself or a listing for its whole site, over http or https."""
+    if not (parts := url_parts(url)):
+        return set()
+    page = urlsplit(parts[1])
+    return {
+        urlunsplit((scheme, page.netloc, path, query, ""))
+        for scheme in ("http", "https")
+        for path, query in ((page.path, page.query), ("/", ""))
+    }
 
 
 def digest(value):
@@ -68,10 +81,10 @@ class FeedCache:
                 (source, time.time() if stamp is None else stamp),
             )
 
-    def lookup(self, urls=()):
+    def lookup(self, urls=(), find=url_parts):
         if not self.path.is_file():
             return set(), {}
-        keys = {digest(v) for url in urls if (parts := url_parts(url)) for v in parts}
+        keys = {digest(v) for url in urls for v in find(url) or ()}
         try:
             with closing(
                 sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True, timeout=1)
@@ -114,6 +127,7 @@ class FeedCache:
 
     def evidence(self, urls):
         matched, dates = self.lookup(urls)
+        listed = bool(matched and self.lookup(urls, listing_keys)[0])
         notes = []
         if not dates:
             notes.append("Live feeds not loaded, offline.")
@@ -123,17 +137,20 @@ class FeedCache:
                 notes.append(f"{source}: using saved indicators from {updated}.")
             elif source not in dates:
                 notes.append(f"{source}: feed unavailable.")
-        return matched, notes
+        return matched, listed, notes
 
 
 def expand_short_url(url):
     """Read Location only on known shorteners. Stop before contacting the destination."""
     if "://" not in url:
         url = "https://" + url.lstrip("/")
+    start = time.monotonic()
     try:
         with requests.Session() as session:
             session.trust_env = False
             for _ in range(5):
+                if time.monotonic() - start > 6:
+                    return None
                 parts = urlsplit(url)
                 if (
                     parts.scheme not in {"https", "http"}
